@@ -11,29 +11,59 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const image = product.images[0];
+  // Generated shots are transparent PNGs served by the product-images
+  // route; they must be shown whole (object-contain) on a light panel
+  // instead of cropped like the client photos.
+  const isGenerated = image.src.startsWith("/api/product-images/");
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-[0_20px_45px_-30px_rgb(0_51_122/0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_30px_60px_-28px_rgb(0_96_192/0.55)]">
       <Link
         href={`/products/${product.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+        className={
+          isGenerated
+            ? "relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-white via-sand to-accent/15 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            : "relative block aspect-[4/3] overflow-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+        }
         aria-label={`View details for ${product.name}`}
       >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
-          aria-hidden="true"
-        />
-        <span className="absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.16em] text-white uppercase backdrop-blur">
+        {isGenerated ? (
+          <>
+            <div
+              className="bg-panel-grid-light absolute inset-0 opacity-70"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-0 p-6 sm:p-8">
+              <div className="relative h-full w-full">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-contain drop-shadow-[0_18px_24px_rgb(0_51_122/0.18)] transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+              aria-hidden="true"
+            />
+          </>
+        )}
+        <span className="absolute top-4 left-4 z-10 rounded-full bg-ink/70 px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.16em] text-white uppercase backdrop-blur">
           {product.category}
         </span>
-        <span className="absolute right-4 bottom-4 rounded-full bg-solar px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.16em] text-solar-foreground uppercase">
+        <span className="absolute right-4 bottom-4 z-10 rounded-full bg-solar px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.16em] text-solar-foreground uppercase">
           Quote only
         </span>
       </Link>
