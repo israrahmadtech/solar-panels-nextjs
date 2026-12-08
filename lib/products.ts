@@ -74,7 +74,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Offices", "Small commercial rooftops"],
     images: [
-      { src: "/api/product-images/monocrystalline-solar-panel.png", alt: "Monocrystalline solar panel product view" },
+      { src: "/products/monocrystalline-solar-panel.png", alt: "Monocrystalline solar panel product view" },
       { src: "/images/solar-panels-closeup.jpeg", alt: "Close-up of installed solar panels on a rooftop" },
       { src: "/images/rooftop-array-blue-sky.jpeg", alt: "Rooftop solar array under a clear blue sky" },
       { src: "/images/rooftop-solar-array.jpeg", alt: "Rooftop solar panel array installed by NRCS" },
@@ -133,7 +133,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Clinics", "Small offices"],
     images: [
-      { src: "/api/product-images/hybrid-solar-inverter.png", alt: "Hybrid solar inverter product view" },
+      { src: "/products/hybrid-solar-inverter.png", alt: "Hybrid solar inverter product view" },
       { src: "/images/knox-inverter-battery-pair.jpeg", alt: "Hybrid inverter and battery pair installed at a home" },
       { src: "/images/inverter-installation-smile.jpeg", alt: "NRCS installer beside a completed inverter setup" },
       { src: "/images/inverter-setup.jpeg", alt: "Inverter and battery setup installed indoors" },
@@ -192,7 +192,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Factories", "Warehouses", "Schools", "Commercial buildings"],
     images: [
-      { src: "/api/product-images/commercial-on-grid-inverter.png", alt: "Commercial on-grid solar inverter product view" },
+      { src: "/products/commercial-on-grid-inverter.png", alt: "Commercial on-grid solar inverter product view" },
       { src: "/images/commercial-inverters-owner.jpeg", alt: "NRCS owner standing between large commercial inverters" },
       { src: "/images/inverter-showroom-wall.jpeg", alt: "Wall of inverters at the NRCS shop" },
       { src: "/images/commercial-field-installation.jpeg", alt: "Commercial solar field feeding a large inverter" },
@@ -222,7 +222,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Off-grid systems", "Farms", "Small shops"],
     images: [
-      { src: "/api/product-images/mppt-charge-controller.png", alt: "MPPT solar charge controller product view" },
+      { src: "/products/mppt-charge-controller.png", alt: "MPPT solar charge controller product view" },
       { src: "/images/rooftop-panel-wiring.jpeg", alt: "Technician wiring rooftop solar panels" },
       { src: "/images/inverter-setup.jpeg", alt: "Inverter and battery setup installed indoors" },
     ],
@@ -251,7 +251,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Offices", "Off-grid systems"],
     images: [
-      { src: "/api/product-images/tubular-solar-battery.png", alt: "Tubular solar battery product view" },
+      { src: "/products/tubular-solar-battery.png", alt: "Tubular solar battery product view" },
       { src: "/images/knox-inverter-service.jpeg", alt: "Inverter and tubular battery setup being serviced" },
       { src: "/images/inverter-battery-install.jpeg", alt: "Battery bank installed with an inverter" },
       { src: "/images/knox-inverter-battery-pair.jpeg", alt: "Inverter paired with a solar battery at a home" },
@@ -281,7 +281,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Offices", "Clinics", "Businesses"],
     images: [
-      { src: "/api/product-images/lithium-wall-mount-battery.png", alt: "Wall-mount lithium solar battery product view" },
+      { src: "/products/lithium-wall-mount-battery.png", alt: "Wall-mount lithium solar battery product view" },
       { src: "/images/inverter-showroom-wall.jpeg", alt: "Inverter and battery display wall at the NRCS shop" },
       { src: "/images/inverter-setup.jpeg", alt: "Clean indoor inverter and battery installation" },
       { src: "/images/shop-office.jpeg", alt: "Inside the NRCS shop office in Bara Bazar" },
@@ -311,7 +311,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Farms", "Tube wells", "Village water supply", "Homes"],
     images: [
-      { src: "/api/product-images/solar-water-pump.png", alt: "Solar water pump product view" },
+      { src: "/products/solar-water-pump.png", alt: "Solar water pump product view" },
       { src: "/images/ground-mount-installation.jpeg", alt: "Worker fixing ground-mount footings for a solar array" },
       { src: "/images/rocky-hillside-panels.jpeg", alt: "Solar panels installed on rocky hillside land" },
       { src: "/images/hillside-solar-home.jpeg", alt: "Solar array serving a hillside home" },
@@ -341,7 +341,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Warehouses", "Commercial roofs"],
     images: [
-      { src: "/api/product-images/mounting-structure-bracket.png", alt: "Galvanized solar mounting structure bracket product view" },
+      { src: "/products/mounting-structure-bracket.png", alt: "Galvanized solar mounting structure bracket product view" },
       { src: "/images/steel-mounting-frame.jpeg", alt: "Galvanized steel mounting frame before panels are fitted" },
       { src: "/images/finished-rooftop-array.jpeg", alt: "Finished rooftop array on its mounting structure" },
       { src: "/images/rooftop-panels-workers.jpeg", alt: "Workers fitting panels onto a rooftop structure" },
@@ -372,7 +372,7 @@ export const products: Product[] = [
     suitableFor: ["Farms", "Commercial fields", "Pump systems", "Hillside sites"],
     images: [
       { src: "/images/ground-mount-structure.jpeg", alt: "Underside view of a ground-mounted solar structure" },
-      { src: "/api/product-images/mounting-structure-bracket.png", alt: "Galvanized solar mounting structure bracket product view" },
+      { src: "/products/mounting-structure-bracket.png", alt: "Galvanized solar mounting structure bracket product view" },
       { src: "/images/hillside-array-underside.jpeg", alt: "Ground-mounted array structure on a hillside" },
       { src: "/images/ground-mount-installation.jpeg", alt: "Installing footings for a ground-mounted array" },
     ],
@@ -401,7 +401,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Electricians", "Home systems", "Repairs", "System expansions"],
     images: [
-      { src: "/api/product-images/solar-cable-connectors.png", alt: "Solar cable and MC4 connectors product view" },
+      { src: "/products/solar-cable-connectors.png", alt: "Solar cable and MC4 connectors product view" },
       { src: "/images/rooftop-panel-wiring.jpeg", alt: "Technician wiring rooftop solar panels" },
       { src: "/images/rooftop-installation-work.jpeg", alt: "Installation work in progress on a rooftop array" },
       { src: "/images/steel-mounting-frame.jpeg", alt: "Mounting frame ready for panel wiring" },
@@ -432,7 +432,7 @@ export const products: Product[] = [
     suitableFor: ["Homes", "Small shops", "Offices", "Clinics"],
     images: [
       { src: "/images/finished-rooftop-array.jpeg", alt: "Finished home rooftop solar package" },
-      { src: "/api/product-images/monocrystalline-solar-panel.png", alt: "Monocrystalline solar panel product view" },
+      { src: "/products/monocrystalline-solar-panel.png", alt: "Monocrystalline solar panel product view" },
       { src: "/images/rooftop-array-blue-sky.jpeg", alt: "Home rooftop array under a blue sky" },
       { src: "/images/hillside-solar-team.jpeg", alt: "NRCS team with a completed hillside home array" },
     ],
@@ -492,7 +492,7 @@ export const products: Product[] = [
     images: [
       { src: "/images/solar-panel-warehouse.jpeg", alt: "Stock of panels and electrical products in our warehouse" },
       { src: "/images/shop-office.jpeg", alt: "Inside the NRCS shop in Bara Bazar" },
-      { src: "/api/product-images/solar-dc-fan.png", alt: "Solar DC fan product view" },
+      { src: "/products/solar-dc-fan.png", alt: "Solar DC fan product view" },
       { src: "/images/shop-owner-desk.jpeg", alt: "NRCS owner at the shop desk" },
     ],
     related: ["solar-cable-connectors-protection", "complete-home-solar-package", "hybrid-solar-inverter", "solar-dc-fan", "solar-street-light"],
@@ -520,7 +520,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Hostels", "Offices"],
     images: [
-      { src: "/api/product-images/solar-dc-fan.png", alt: "Solar DC fan product view" },
+      { src: "/products/solar-dc-fan.png", alt: "Solar DC fan product view" },
       { src: "/images/shop-office.jpeg", alt: "Inside the NRCS shop in Bara Bazar" },
       { src: "/images/hillside-solar-home.jpeg", alt: "Solar array serving a hillside home" },
     ],
@@ -549,7 +549,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Streets", "Homes", "Farms", "Schools"],
     images: [
-      { src: "/api/product-images/solar-street-light.png", alt: "All-in-one solar street light product view" },
+      { src: "/products/solar-street-light.png", alt: "All-in-one solar street light product view" },
       { src: "/images/ground-mounted-solar-hero.jpeg", alt: "Ground-mounted solar array with mountains behind" },
       { src: "/images/hillside-solar-home.jpeg", alt: "Solar array serving a hillside home" },
     ],

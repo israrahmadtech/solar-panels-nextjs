@@ -15,7 +15,9 @@ const productSlugs = new Set(products.map((product) => product.slug));
  */
 export function proxy(request: NextRequest) {
   const slug = request.nextUrl.pathname.split("/")[2];
-  if (slug && !productSlugs.has(slug)) {
+  // Static product images live under public/products/*.png and share this
+  // URL prefix; only page slugs (no file extension) get the 404 check.
+  if (slug && !slug.includes(".") && !productSlugs.has(slug)) {
     return NextResponse.rewrite(new URL("/not-found", request.url));
   }
   return NextResponse.next();
