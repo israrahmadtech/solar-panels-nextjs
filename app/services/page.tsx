@@ -11,7 +11,7 @@ import PageHero from "@/components/shared/PageHero";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "NRCS Solar System services: residential, commercial and industrial solar systems, panels, inverters and batteries, custom mounting structures, installation, maintenance and repair, plus electrical and electronics products across Pakistan.",
+    "Solar, electrical and electronics services from one team: residential, commercial and industrial solar systems, panels, inverters and batteries, custom mounting structures, installation, maintenance and repair across Pakistan.",
 };
 
 export default function ServicesPage() {

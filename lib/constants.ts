@@ -146,52 +146,49 @@ export const faqs: FaqItem[] = [
 ];
 
 /**
- * Client-provided photos already in the repo's public/ folder.
- * Filenames are unchanged. Paths are passed to next/image as-is;
- * Next.js URL-encodes them for the image optimizer.
+ * Client-provided photos. The repo files in public/ keep numeric names
+ * (one.jpeg, 23.jpeg, …) because binary renames cannot be pushed through
+ * the GitHub connector. The site references descriptive paths under
+ * /images/… and next.config.ts rewrites each one to its numeric repo
+ * file (see the image map there). If the physical files are ever renamed
+ * to the descriptive names, drop the rewrites and point these paths at
+ * the renamed files. Photos on the client's avoid list (phone screenshot,
+ * distant hazy shot, duplicate, desk close-up) are intentionally unused.
  */
-const img = (path: string) => path;
-
-const folderA = "/WhatsApp Unknown 2026-12-08 at 11.52.31 AM";
-const folderB = "/WhatsApp Unknown 2026-12-08 at 11.53.29 AM";
 
 export const siteImages = {
-  hero: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.55 AM.jpeg`),
+  hero: "/images/ground-mounted-solar-hero.jpeg", // ground hero — served via rewrite to the numeric repo file
   heroAlt:
     "Ground-mounted solar panel array installed by NRCS Solar System with trees and mountains behind",
-  whyUs: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.54 AM (2).jpeg`),
+  whyUs: "/images/commercial-inverters-owner.jpeg", // owner with 110kW inverters — served via rewrite to the numeric repo file
   whyUsAlt:
     "NRCS team member standing between two large commercial solar inverters",
-  aboutHero: img("/WhatsApp Image 2026-12-08 at 11.51.51 AM(1).jpeg"),
+  aboutHero: "/images/hillside-solar-team.jpeg", // hillside team — served via rewrite to the numeric repo file
   aboutHeroAlt:
     "NRCS installation team beside a hillside solar array with mountains behind",
-  servicesHero: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.55 AM (2).jpeg`),
+  servicesHero: "/images/solar-panels-closeup.jpeg", // panels closeup — served via rewrite to the numeric repo file
   servicesHeroAlt: "Rows of clean blue solar panels on a rooftop",
-  systemsHero: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.54 AM.jpeg`),
+  systemsHero: "/images/rooftop-array-blue-sky.jpeg", // rooftop, blue sky — served via rewrite to the numeric repo file
   systemsHeroAlt:
     "Rooftop solar array under a clear blue sky with mountains behind",
-  faqHero: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM.jpeg`),
+  faqHero: "/images/knox-inverter-battery-pair.jpeg", // Knox pair — served via rewrite to the numeric repo file
   faqHeroAlt:
     "Wall-mounted solar inverter and battery unit with tidy breaker wiring",
-  contactHero: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.57 AM (1).jpeg`),
+  contactHero: "/images/shop-office.jpeg", // shop office — served via rewrite to the numeric repo file
   contactHeroAlt:
     "Inside the NRCS Solar System shop with inverters on display",
-  showroom: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.01 AM.jpeg`),
+  showroom: "/images/inverter-showroom-wall.jpeg", // showroom wall — served via rewrite to the numeric repo file
   showroomAlt:
     "NRCS shop showroom wall stocked with solar inverters and drives",
-  warehouse: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.54 AM (1).jpeg`),
+  warehouse: "/images/solar-panel-warehouse.jpeg", // warehouse — served via rewrite to the numeric repo file
   warehouseAlt: "Stacks of boxed solar panels in storage",
-  structureBefore: img(
-    `${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM (2).jpeg`,
-  ),
+  structureBefore: "/images/steel-mounting-frame.jpeg", // steel frame — served via rewrite to the numeric repo file
   structureBeforeAlt:
     "Steel solar mounting structure on a rooftop before panels are fitted",
-  structureAfter: img(
-    `${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM (1).jpeg`,
-  ),
+  structureAfter: "/images/finished-rooftop-array.jpeg", // finished rooftop — served via rewrite to the numeric repo file
   structureAfterAlt:
     "Completed rooftop solar array on its steel mounting structure",
-  shopDesk: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.53 AM (1).jpeg`),
+  shopDesk: "/images/shop-owner-desk.jpeg", // shop desk, owner — served via rewrite to the numeric repo file
   shopDeskAlt:
     "NRCS shop interior with inverters and electrical products on display",
 };
@@ -207,7 +204,7 @@ export const services: ServiceItem[] = [
       "On-grid, off-grid and hybrid options",
       "Load-based sizing and honest quotations",
     ],
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.55 AM (2).jpeg`),
+    image: "/images/solar-panels-closeup.jpeg", // panels closeup — served via rewrite to the numeric repo file
     imageAlt: "Rows of blue solar panels installed on a rooftop",
   },
   {
@@ -220,7 +217,7 @@ export const services: ServiceItem[] = [
       "Custom steel mounting structures",
       "Office solar systems",
     ],
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.58 AM.jpeg`),
+    image: "/images/commercial-field-installation.jpeg", // commercial field — served via rewrite to the numeric repo file
     imageAlt: "Ground-mounted solar installation in progress on open land",
   },
   {
@@ -233,7 +230,7 @@ export const services: ServiceItem[] = [
       "Inverters for grid-tied and backup use",
       "Batteries for load-shedding backup",
     ],
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM.jpeg`),
+    image: "/images/knox-inverter-battery-pair.jpeg", // Knox pair — served via rewrite to the numeric repo file
     imageAlt: "Solar inverter and battery unit mounted on a wall",
   },
   {
@@ -246,7 +243,7 @@ export const services: ServiceItem[] = [
       "Maintenance visits and health checks",
       "Repair of existing solar systems",
     ],
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.56 AM.jpeg`),
+    image: "/images/rooftop-panel-wiring.jpeg", // 12 panels wiring — served via rewrite to the numeric repo file
     imageAlt: "Technician wiring panels during a solar installation",
   },
   {
@@ -259,7 +256,7 @@ export const services: ServiceItem[] = [
       "Industrial and commercial supplies",
       "Buying and selling of electrical equipment",
     ],
-    image: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.52 AM.jpeg`),
+    image: "/images/knox-inverter-service.jpeg", // Knox service — served via rewrite to the numeric repo file
     imageAlt: "Technician checking a solar inverter display",
   },
   {
@@ -272,7 +269,7 @@ export const services: ServiceItem[] = [
       "Accessories for home and business",
       "Buying and selling of electronics",
     ],
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.01 AM.jpeg`),
+    image: "/images/inverter-showroom-wall.jpeg", // showroom wall — served via rewrite to the numeric repo file
     imageAlt: "Shop display wall of inverters and electronic equipment",
   },
 ];
@@ -284,7 +281,7 @@ export const segments: SegmentItem[] = [
     summary:
       "Rooftop systems that keep fans, lights, fridge and ACs running through load-shedding while cutting your monthly bill.",
     points: ["Rooftop design for your home", "Battery backup for load-shedding", "Lower monthly electricity bills"],
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM (1).jpeg`),
+    image: "/images/finished-rooftop-array.jpeg", // finished rooftop — served via rewrite to the numeric repo file
     imageAlt: "Completed residential rooftop solar array",
   },
   {
@@ -293,7 +290,7 @@ export const segments: SegmentItem[] = [
     summary:
       "Solar for shops, plazas and commercial buildings — steady power for lighting, cooling and daily business operations.",
     points: ["Systems for shops and plazas", "Custom steel structures", "Steady power for daily operations"],
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.58 AM.jpeg`),
+    image: "/images/commercial-field-installation.jpeg", // commercial field — served via rewrite to the numeric repo file
     imageAlt: "Commercial ground-mounted solar installation",
   },
   {
@@ -302,7 +299,7 @@ export const segments: SegmentItem[] = [
     summary:
       "Large-scale plants and three-phase inverter setups for factories and industrial loads that cannot afford downtime.",
     points: ["Large plants and three-phase setups", "Ground-mounted and rooftop options", "Support for heavy industrial loads"],
-    image: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.54 AM (2).jpeg`),
+    image: "/images/commercial-inverters-owner.jpeg", // owner with 110kW inverters — served via rewrite to the numeric repo file
     imageAlt: "Large industrial solar inverters in an equipment room",
   },
   {
@@ -311,7 +308,7 @@ export const segments: SegmentItem[] = [
     summary:
       "Quiet, dependable office solar systems that keep computers, networking and cooling running through the workday.",
     points: ["Dependable power for work hours", "Computers, networking and cooling", "Neat, professional installation"],
-    image: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.53 AM (1).jpeg`),
+    image: "/images/shop-owner-desk.jpeg", // shop desk, owner — served via rewrite to the numeric repo file
     imageAlt: "Office and shop interior with solar equipment on display",
   },
 ];
@@ -322,7 +319,7 @@ export const products = [
     title: "Solar Panels",
     summary:
       "The heart of every system. We match panel capacity to your roof space and load, for homes and large plants alike.",
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.55 AM (2).jpeg`),
+    image: "/images/solar-panels-closeup.jpeg", // panels closeup — served via rewrite to the numeric repo file
     imageAlt: "Close view of blue solar panels in rows",
   },
   {
@@ -330,7 +327,7 @@ export const products = [
     title: "Inverters",
     summary:
       "Convert solar power for your appliances and manage grid and battery flow — sized to your system and load pattern.",
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM.jpeg`),
+    image: "/images/knox-inverter-battery-pair.jpeg", // Knox pair — served via rewrite to the numeric repo file
     imageAlt: "Wall-mounted solar inverter with breaker boxes",
   },
   {
@@ -338,7 +335,7 @@ export const products = [
     title: "Batteries",
     summary:
       "Backup storage for evenings and load-shedding hours, sized to the appliances you need to keep running.",
-    image: img("/WhatsApp Image 2026-12-08 at 11.51.51 AM.jpeg"),
+    image: "/images/inverter-battery-install.jpeg", // inverter + batteries install — served via rewrite to the numeric repo file
     imageAlt: "Solar batteries and inverters installed in a home",
   },
 ];
@@ -349,7 +346,7 @@ export const showcaseItems = [
     location: "Bara Bazar, Khyber",
     summary:
       "A complete elevated steel structure and panel installation, fabricated and installed by our own team from framing to final wiring.",
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM (1).jpeg`),
+    image: "/images/finished-rooftop-array.jpeg", // finished rooftop — served via rewrite to the numeric repo file
     imageAlt: "Finished rooftop solar array on a steel structure",
   },
   {
@@ -357,7 +354,7 @@ export const showcaseItems = [
     location: "Khyber District",
     summary:
       "A solar-powered water pump system installed and demonstrated working — clean water without diesel or grid dependence.",
-    image: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.55 AM.jpeg`),
+    image: "/images/ground-mounted-solar-hero.jpeg", // ground hero — served via rewrite to the numeric repo file
     imageAlt: "Ground-mounted solar array on open land",
   },
   {
@@ -365,59 +362,59 @@ export const showcaseItems = [
     location: "Residential installation",
     summary:
       "A complete home setup with inverter and battery bank, commissioned and powered on so the family stays covered during load-shedding.",
-    image: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM.jpeg`),
+    image: "/images/knox-inverter-battery-pair.jpeg", // Knox pair — served via rewrite to the numeric repo file
     imageAlt: "Home solar inverter and battery installation",
   },
 ];
 
 export const galleryImages: GalleryImage[] = [
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM (1).jpeg`),
+    src: "/images/finished-rooftop-array.jpeg", // finished rooftop — served via rewrite to the numeric repo file
     alt: "Completed rooftop solar array under a dramatic sky",
     caption: "Residential rooftop installation",
   },
   {
-    src: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.52 AM (1).jpeg`),
+    src: "/images/rooftop-installation-work.jpeg", // rooftop installation work — served via rewrite to the numeric repo file
     alt: "Large rooftop solar array during installation",
     caption: "Rooftop installation in progress",
   },
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.56 AM.jpeg`),
+    src: "/images/rooftop-panel-wiring.jpeg", // 12 panels wiring — served via rewrite to the numeric repo file
     alt: "Technician wiring a twelve-panel rooftop array",
     caption: "Panel wiring and commissioning",
   },
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.59 AM (1).jpeg`),
+    src: "/images/hillside-solar-installation.jpeg", // hillside from above — served via rewrite to the numeric repo file
     alt: "Hillside solar installation above a mountain valley",
     caption: "Rural hillside installation",
   },
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM.jpeg`),
+    src: "/images/knox-inverter-battery-pair.jpeg", // Knox pair — served via rewrite to the numeric repo file
     alt: "Inverter and battery units with tidy wiring",
     caption: "Inverter & battery setup",
   },
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.58 AM.jpeg`),
+    src: "/images/commercial-field-installation.jpeg", // commercial field — served via rewrite to the numeric repo file
     alt: "Commercial ground-mounted solar rows on open land",
     caption: "Commercial ground-mount project",
   },
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.00 AM (2).jpeg`),
+    src: "/images/steel-mounting-frame.jpeg", // steel frame — served via rewrite to the numeric repo file
     alt: "Steel mounting frame before panels are fitted",
     caption: "Mounting structure, before panels",
   },
   {
-    src: img(`${folderA}/WhatsApp Image 2026-12-08 at 11.51.53 AM (2).jpeg`),
+    src: "/images/rooftop-solar-array.jpeg", // rooftop, 8 panels — served via rewrite to the numeric repo file
     alt: "Eight-panel rooftop array with workers below",
     caption: "Rooftop array, eight panels",
   },
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.52.01 AM (2).jpeg`),
+    src: "/images/rooftop-array-brick-wall.jpeg", // rooftop, brick wall — served via rewrite to the numeric repo file
     alt: "Rooftop solar array against a brick wall",
     caption: "Residential rooftop system",
   },
   {
-    src: img(`${folderB}/WhatsApp Image 2026-12-08 at 11.51.58 AM (1).jpeg`),
+    src: "/images/ground-mount-installation.jpeg", // ground-mount footings — served via rewrite to the numeric repo file
     alt: "Worker fixing ground-mount frame footings",
     caption: "Ground-mount structure work",
   },

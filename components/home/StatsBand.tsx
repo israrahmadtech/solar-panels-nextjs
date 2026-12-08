@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /**
  * Counters are derived only from facts in the client brief:
  * customer segments, system types, service lines and product families.
+ * No invented statistics.
  */
 const stats = [
   { value: 4, label: "Customer segments", detail: "Home, office, commercial & industrial" },
@@ -45,6 +46,9 @@ const StatsBand = () => {
             onUpdate: () => {
               el.textContent = String(Math.round(counter.value));
             },
+            onComplete: () => {
+              el.textContent = String(target);
+            },
           });
         });
 
@@ -79,23 +83,40 @@ const StatsBand = () => {
   );
 
   return (
-    <section ref={scope} className="bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            data-stat-item
-            className="px-4 py-4 text-center sm:px-6"
-          >
-            <p className="font-display text-5xl font-extrabold text-ink">
-              <span data-counter={stat.value}>{stat.value}</span>
-            </p>
-            <p className="mt-2 text-sm font-bold tracking-wide text-foreground uppercase">
-              {stat.label}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">{stat.detail}</p>
-          </div>
-        ))}
+    <section
+      ref={scope}
+      className="relative overflow-hidden bg-gradient-to-br from-deep via-primary to-accent"
+      aria-label="NRCS Solar System at a glance"
+    >
+      <div className="bg-panel-grid absolute inset-0" aria-hidden="true" />
+      <div
+        className="absolute -top-24 right-0 h-64 w-64 rounded-full bg-white/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="container-x relative py-14 lg:py-20">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              data-stat-item
+              className="relative px-2 text-center sm:px-6 lg:border-l lg:border-white/15 lg:first:border-l-0"
+            >
+              <p className="font-display text-6xl font-extrabold text-white tabular-nums sm:text-7xl 2xl:text-8xl">
+                <span data-counter={stat.value}>{stat.value}</span>
+              </p>
+              <span
+                className="mx-auto mt-3 block h-1 w-10 rounded-full bg-solar"
+                aria-hidden="true"
+              />
+              <p className="mt-3 text-sm font-bold tracking-wide text-white uppercase">
+                {stat.label}
+              </p>
+              <p className="mx-auto mt-1 max-w-[16rem] text-sm text-white/70">
+                {stat.detail}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
