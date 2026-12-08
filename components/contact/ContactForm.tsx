@@ -3,9 +3,9 @@
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import toast from "react-hot-toast";
-import { MessageCircle, Send } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 
-import { whatsappLink } from "@/lib/config";
+import { sendFormSubmit } from "@/lib/formsubmit";
 import {
   contactSchema,
   serviceOptions,
@@ -32,27 +32,34 @@ const ContactForm = () => {
     defaultValues: {
       name: "",
       phone: "",
+      email: "",
       service: "",
       city: "",
       message: "",
     },
   });
 
-  const onSubmit = (data: ContactFormInputs) => {
-    const lines = [
-      "Assalam-o-Alaikum, I want a quotation from NRCS Solar System.",
-      "",
-      `Name: ${data.name}`,
-      `Phone: ${data.phone}`,
-      `Service: ${data.service}`,
-      data.city ? `City: ${data.city}` : null,
-      "",
-      data.message,
-    ].filter((line): line is string => line !== null);
+  const onSubmit = async (data: ContactFormInputs) => {
+    const sent = await sendFormSubmit(
+      {
+        Name: data.name,
+        Phone: data.phone,
+        ...(data.email ? { Email: data.email, _replyto: data.email } : {}),
+        Service: data.service,
+        ...(data.city ? { City: data.city } : {}),
+        Message: data.message,
+      },
+      `New website enquiry — ${data.service}`,
+    );
 
-    window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
-    toast.success("Opening WhatsApp with your enquiry…");
-    reset();
+    if (sent) {
+      toast.success("Enquiry sent! Our team will contact you soon.");
+      reset();
+    } else {
+      toast.error(
+        "Could not send just now. Please call us on 0333-9988467.",
+      );
+    }
   };
 
   return (
@@ -75,7 +82,7 @@ const ContactForm = () => {
 
         <div>
           <label htmlFor="contact-phone" className={labelClasses}>
-            Phone / WhatsApp
+            Phone number
           </label>
           <input
             id="contact-phone"
@@ -114,6 +121,23 @@ const ContactForm = () => {
         </div>
 
         <div>
+          <label htmlFor="contact-email" className={labelClasses}>
+            Email <span className="font-normal text-muted-foreground">(optional)</span>
+          </label>
+          <input
+            id="contact-email"
+            type="email"
+            autoComplete="email"
+            placeholder="e.g. ahmad@example.com"
+            className={inputClasses}
+            {...register("email")}
+          />
+          {errors.email && (
+            <p className={errorClasses}>{errors.email.message}</p>
+          )}
+        </div>
+
+        <div>
           <label htmlFor="contact-city" className={labelClasses}>
             Your city <span className="font-normal text-muted-foreground">(optional)</span>
           </label>
@@ -146,13 +170,13 @@ const ContactForm = () => {
 
       <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={isSubmitting}>
         <Send aria-hidden="true" />
-        Send Enquiry on WhatsApp
+        {isSubmitting ? "Sending…" : "Send Enquiry"}
       </Button>
 
       <p className="flex items-start gap-2 text-sm text-muted-foreground">
-        <MessageCircle className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-        This form opens WhatsApp with your enquiry already written — just press
-        send there and our team will reply with guidance and a quotation.
+        <Mail className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+        Your enquiry goes straight to our email inbox — our team replies with
+        guidance and a quotation.
       </p>
     </form>
   );

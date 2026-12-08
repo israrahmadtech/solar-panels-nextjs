@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { MessageCircle, Minus, Plus } from "lucide-react";
+import { Minus, Plus, Send } from "lucide-react";
 
-import { whatsappLink } from "@/lib/config";
+import toast from "react-hot-toast";
+
+import { sendFormSubmit } from "@/lib/formsubmit";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/shared/Reveal";
 import SectionHeading from "@/components/shared/SectionHeading";
@@ -64,11 +66,42 @@ const SizingEstimator = () => {
     }));
   };
 
-  const enquiry = [
-    "Assalam-o-Alaikum, I used the sizing estimator on your website.",
-    `My estimated load is about ${totalWatts.toLocaleString()} W (${suggestInverter(totalWatts)}).`,
-    "Please guide me on the right system and quotation.",
-  ].join(" ");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const applianceSummary = appliances
+    .filter((appliance) => counts[appliance.id] > 0)
+    .map((appliance) => `${appliance.label} x ${counts[appliance.id]}`)
+    .join(", ");
+
+  const sendEstimate = async () => {
+    if (name.trim().length < 2 || phone.replace(/\D/g, "").length < 7) {
+      toast.error("Please add your name and phone number first.");
+      return;
+    }
+    setSending(true);
+    const ok = await sendFormSubmit(
+      {
+        Name: name.trim(),
+        Phone: phone.trim(),
+        "Estimated load": `${totalWatts.toLocaleString()} W`,
+        "Suggested inverter": suggestInverter(totalWatts),
+        Appliances: applianceSummary,
+        Message:
+          "I used the sizing estimator on your website. Please guide me on the right system and quotation.",
+      },
+      "Solar sizing estimate — NRCS website",
+    );
+    setSending(false);
+    if (ok) {
+      setSent(true);
+      toast.success("Estimate sent! Our team will contact you soon.");
+    } else {
+      toast.error("Could not send just now. Please call us on 0333-9988467.");
+    }
+  };
 
   return (
     <section className="bg-background">
@@ -152,16 +185,44 @@ const SizingEstimator = () => {
                   bill and we will size panels, inverter and batteries
                   properly.
                 </p>
-                <Button asChild size="lg" className="mt-6 w-full">
-                  <a
-                    href={whatsappLink(enquiry)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div className="mt-6 space-y-3">
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    placeholder="Your name"
+                    aria-label="Your name"
+                    autoComplete="name"
+                    className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(event) => setPhone(event.target.value)}
+                    placeholder="Phone number"
+                    aria-label="Phone number"
+                    autoComplete="tel"
+                    className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <Button
+                    type="button"
+                    size="lg"
+                    className="w-full"
+                    onClick={sendEstimate}
+                    disabled={sending || sent}
                   >
-                    <MessageCircle aria-hidden="true" />
-                    Send This Estimate
-                  </a>
-                </Button>
+                    <Send aria-hidden="true" />
+                    {sent
+                      ? "Estimate Sent"
+                      : sending
+                        ? "Sending…"
+                        : "Email This Estimate"}
+                  </Button>
+                  <p className="text-xs leading-relaxed text-white/50">
+                    Your estimate goes to our email inbox — no account or
+                    app needed.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Clock3, Facebook, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock3, Facebook, Mail, MapPin, Phone } from "lucide-react";
 
-import { siteConfig, whatsappLink } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import { navLinks } from "@/lib/constants";
 import Logo from "@/components/shared/Logo";
 
@@ -91,15 +91,11 @@ const Footer = async () => {
               ))}
               <li>
                 <a
-                  href={whatsappLink(
-                    "Assalam-o-Alaikum, I want a quotation for a solar system.",
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${siteConfig.email}`}
                   className="flex gap-2.5 transition-colors hover:text-primary"
                 >
-                  <MessageCircle className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  Chat on WhatsApp
+                  <Mail className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  {siteConfig.email}
                 </a>
               </li>
               <li className="flex gap-2.5">

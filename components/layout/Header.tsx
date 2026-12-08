@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MapPin, Menu, Phone, X } from "lucide-react";
 
-import { siteConfig, whatsappLink } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import { navLinks } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -89,15 +89,9 @@ const Header = () => {
 
           <div className="flex items-center gap-2">
             <Button asChild className="hidden sm:inline-flex">
-              <a
-                href={whatsappLink(
-                  "Assalam-o-Alaikum, I want a quotation for a solar system.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href="/contact">
                 Get a Free Quote
-              </a>
+              </Link>
             </Button>
             <button
               type="button"
@@ -147,15 +141,9 @@ const Header = () => {
               ))}
               <li className="pt-3">
                 <Button asChild className="w-full" size="lg">
-                  <a
-                    href={whatsappLink(
-                      "Assalam-o-Alaikum, I want a quotation for a solar system.",
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Get a Free Quote on WhatsApp
-                  </a>
+                  <Link href="/contact">
+                    Get a Free Quote
+                  </Link>
                 </Button>
               </li>
               <li className="flex gap-2 pt-2">

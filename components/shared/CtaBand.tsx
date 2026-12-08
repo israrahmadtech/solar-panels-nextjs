@@ -1,6 +1,7 @@
-import { MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
+import { Phone, Send } from "lucide-react";
 
-import { siteConfig, whatsappLink } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/shared/Reveal";
 
@@ -11,7 +12,7 @@ interface CtaBandProps {
 
 const CtaBand = ({
   title = "Ready to power your home or business with solar?",
-  description = "Send us your recent electricity bill on WhatsApp and get honest guidance on the right system size, type and quotation — no obligation.",
+  description = "Share your recent electricity bill and load through our contact form and get honest guidance on the right system size, type and quotation — no obligation.",
 }: CtaBandProps) => {
   return (
     <section className="relative overflow-hidden bg-ink">
@@ -34,16 +35,10 @@ const CtaBand = ({
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a
-                href={whatsappLink(
-                  "Assalam-o-Alaikum, I want a quotation for a solar system. I can share my electricity bill.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle aria-hidden="true" />
+              <Link href="/contact">
+                <Send aria-hidden="true" />
                 Get a Free Quote
-              </a>
+              </Link>
             </Button>
             <Button
               asChild

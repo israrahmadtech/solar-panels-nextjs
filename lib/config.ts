@@ -13,8 +13,11 @@ export const siteConfig = {
     { label: "0333-9988467", href: "tel:+923339988467" },
     { label: "0307-0520447", href: "tel:+923070520447" },
   ],
-  // NOTE: confirm with the client which number is on WhatsApp.
-  whatsappNumber: "923339988467",
+  // Form enquiries are emailed to this inbox via FormSubmit (formsubmit.co).
+  // The first submission triggers a one-time activation email to this
+  // address — click "Activate Form" in it once and delivery goes live.
+  email: "nazirmuhammad64@gmail.com",
+  formSubmitEndpoint: "https://formsubmit.co/ajax/nazirmuhammad64@gmail.com",
   address: {
     line: "Shop No. 5–6, Adnan Market, Near HBL Bank, Bara Bazar",
     area: "Bara Bazar, Khyber Pakhtunkhwa, Pakistan",
@@ -24,7 +27,3 @@ export const siteConfig = {
   googleReviewsUrl: "https://share.google/9wZzBoVPmPDq0ODsN",
 } as const;
 
-export function whatsappLink(message?: string) {
-  const base = `https://wa.me/${siteConfig.whatsappNumber}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
-}

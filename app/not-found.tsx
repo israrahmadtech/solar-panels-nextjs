@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Home, MessageCircle } from "lucide-react";
 
-import { whatsappLink } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
@@ -17,7 +16,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70">
           The page you are looking for does not exist or may have moved. Head
-          back home, or ask us directly on WhatsApp.
+          back home, or send us a message.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg">
@@ -32,14 +31,10 @@ export default function NotFound() {
             variant="outline"
             className="border-white/25 bg-white/5 text-white hover:border-primary hover:text-primary"
           >
-            <a
-              href={whatsappLink("Assalam-o-Alaikum, I need help with a solar system.")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link href="/contact">
               <MessageCircle aria-hidden="true" />
-              Ask on WhatsApp
-            </a>
+              Contact Us
+            </Link>
           </Button>
         </div>
       </div>

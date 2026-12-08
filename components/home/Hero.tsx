@@ -15,7 +15,6 @@ import {
   Wrench,
 } from "lucide-react";
 
-import { whatsappLink } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -140,16 +139,10 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
 
           <div data-hero-item className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a
-                href={whatsappLink(
-                  "Assalam-o-Alaikum, I want a quotation for a solar system. I can share my electricity bill.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href="/contact">
                 <MessageCircle aria-hidden="true" />
                 Get a Free Quote
-              </a>
+              </Link>
             </Button>
             <Button
               asChild
@@ -185,21 +178,17 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
             Start with your bill
           </p>
           <p className="mt-2 text-sm leading-relaxed text-white/80">
-            Send us a recent electricity bill on WhatsApp. We size your system
+            Share your recent electricity bill and load through our contact form. We size your system
             to your real load — panels, inverter and batteries matched to how
             you actually use power.
           </p>
-          <a
-            href={whatsappLink(
-              "Assalam-o-Alaikum, I am sharing my electricity bill for a solar quotation.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact"
             className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-white"
           >
-            Share your bill
+            Share your bill details
             <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

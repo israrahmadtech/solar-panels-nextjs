@@ -7,8 +7,9 @@ customers across Pakistan.
 The site presents the business's solar services (residential, commercial and
 industrial systems; on-grid, off-grid and hybrid), core components (panels,
 inverters, batteries), installation/maintenance/repair support, and electrical
-and electronics products. Enquiries are handled through WhatsApp deep links
-and click-to-call buttons — there is no backend or database.
+and electronics products. Enquiries from the contact form and the sizing
+estimator are emailed to the business inbox through FormSubmit
+(formsubmit.co) — there is no backend or database.
 
 ## Tech stack
 
@@ -46,7 +47,7 @@ npm run lint    # ESLint
 | `/services` | Detailed service sections + structure-to-switch-on showcase |
 | `/solar-systems` | On-grid / off-grid / hybrid comparison, segments, components, sizing estimator |
 | `/faq` | Frequently asked questions |
-| `/contact` | Contact cards + WhatsApp enquiry form |
+| `/contact` | Contact cards + email enquiry form (FormSubmit) |
 
 ## Project structure
 
@@ -56,12 +57,14 @@ existing root layout (no `src/` folder — `app/`, `components/`, `lib/`,
 
 - `app/` — routes only (thin server pages with metadata), plus `providers.tsx`
 - `components/ui/` — reusable UI primitives (Button)
-- `components/layout/` — Header, Footer, floating WhatsApp button
+- `components/layout/` — Header, Footer, floating contact button
 - `components/shared/` — cross-page building blocks (Reveal, SectionHeading,
   PageHero, CtaBand, ServiceCard, Logo)
 - `components/home|about|services|solar-systems|faq|contact/` — feature sections
-- `lib/config.ts` — business details (name, phones, WhatsApp number, address,
-  social links) and the WhatsApp link helper
+- `lib/config.ts` — business details (name, phones, email, address,
+  social links)
+- `lib/formsubmit.ts` — sends form enquiries to the business inbox via
+  FormSubmit's AJAX endpoint
 - `lib/constants.ts` — page content (services, system types, FAQs, gallery,
   image paths)
 - `lib/contactValidation.ts` — contact form schema (Yup) and service options
@@ -77,7 +80,7 @@ animation library per project requirement).
 
 ## Editing content
 
-- **Phone numbers, address, WhatsApp number, social links:** `lib/config.ts`
+- **Phone numbers, email, address, social links:** `lib/config.ts`
 - **Services, FAQs, system types, gallery, images:** `lib/constants.ts`
 - **Photos:** client photos live in `public/`; reference them from
   `lib/constants.ts` (paths are URL-encoded there). Keep filenames unchanged.
@@ -88,8 +91,10 @@ animation library per project requirement).
 
 Any Node host that supports Next.js 16 works (e.g. Vercel). Before launch:
 
-1. Confirm which phone number is on WhatsApp and update `whatsappNumber` in
-   `lib/config.ts` if needed.
+1. Activate the form inbox: submit the contact form once on the live site,
+   then open the business email (`nazirmuhammad64@gmail.com`) and click
+   "Activate Form" in the email FormSubmit sends. Until that one-time
+   click, FormSubmit holds submissions instead of delivering them.
 2. Replace the text/SVG wordmark in `components/shared/Logo.tsx` with the
    client's logo file if one is supplied.
 3. Add the production domain as `metadataBase` in `app/layout.tsx` and

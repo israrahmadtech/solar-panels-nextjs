@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { faqs } from "@/lib/constants";
-import { whatsappLink } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/shared/Reveal";
 import SectionHeading from "@/components/shared/SectionHeading";
@@ -22,18 +21,14 @@ const FaqPreview = () => {
                 <span className="text-gradient-solar">you even call</span>
               </>
             }
-            description="The questions customers ask us most — system types, quotations, service areas and repairs. Anything else, just ask on WhatsApp."
+            description="The questions customers ask us most — system types, quotations, service areas and repairs. Anything else, just send us a message."
           />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <Button asChild size="lg">
-              <a
-                href={whatsappLink("Assalam-o-Alaikum, I have a question about solar systems.")}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href="/contact">
                 <MessageCircle aria-hidden="true" />
                 Ask a Question
-              </a>
+              </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link href="/faq">

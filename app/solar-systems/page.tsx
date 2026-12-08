@@ -33,7 +33,7 @@ export default function SolarSystemsPage() {
       <ProcessSection />
       <CtaBand
         title="Not sure which system fits your home or business?"
-        description="Share your bill and load details on WhatsApp — we will recommend the right system type and size, with a clear quotation."
+        description="Share your bill and load details through our contact form — we will recommend the right system type and size, with a clear quotation."
       />
     </>
   );

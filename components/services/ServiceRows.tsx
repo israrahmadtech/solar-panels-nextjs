@@ -1,9 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Check } from "lucide-react";
 
 import { services } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { whatsappLink } from "@/lib/config";
 import Reveal from "@/components/shared/Reveal";
 
 const ServiceRows = () => {
@@ -58,16 +58,12 @@ const ServiceRows = () => {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={whatsappLink(
-                      `Assalam-o-Alaikum, I want a quotation for: ${service.title}.`,
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/contact"
                     className="mt-7 inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                   >
                     Ask for a Quote
-                  </a>
+                  </Link>
                 </div>
               </article>
             </Reveal>

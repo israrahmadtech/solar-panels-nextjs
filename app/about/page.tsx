@@ -31,7 +31,7 @@ export default function AboutPage() {
       <ProcessSection />
       <CtaBand
         title="Want to know what solar can do for your roof?"
-        description="Send us your electricity bill on WhatsApp and get honest, load-based guidance from our team — no obligation."
+        description="Share your electricity bill and load through our contact form and get honest, load-based guidance from our team — no obligation."
       />
     </>
   );

@@ -111,7 +111,7 @@ export const faqs: FaqItem[] = [
   {
     question: "How do I get a quotation?",
     answer:
-      "Call or WhatsApp us with your location and a recent electricity bill, or fill in the contact form on this website. We will discuss your load, arrange a site survey if needed, and prepare a clear quotation for panels, inverter, batteries and installation.",
+      "Call us with your location and a recent electricity bill, or fill in the contact form on this website. We will discuss your load, arrange a site survey if needed, and prepare a clear quotation for panels, inverter, batteries and installation.",
   },
   {
     question: "Do you only sell solar panels, or complete systems?",

@@ -16,8 +16,8 @@ const ContactSection = () => {
               Request your free quotation
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Fill this in and we will open WhatsApp with your enquiry ready
-              to send. The more load detail you share, the more accurate your
+              Fill this in and your enquiry will go straight to our email
+              inbox. The more load detail you share, the more accurate your
               quotation.
             </p>
             <div className="mt-7">

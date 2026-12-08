@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { Mail } from "lucide-react";
 
-import { whatsappLink } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
-const WhatsAppFloat = () => {
+/**
+ * Floating contact button. Enquiries go through the contact form, which
+ * emails the business inbox via FormSubmit (see lib/formsubmit.ts).
+ */
+const ContactFloat = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -17,13 +21,9 @@ const WhatsAppFloat = () => {
   }, []);
 
   return (
-    <a
-      href={whatsappLink(
-        "Assalam-o-Alaikum, I want a quotation for a solar system.",
-      )}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with NRCS Solar System on WhatsApp"
+    <Link
+      href="/contact"
+      aria-label="Get a free quote from NRCS Solar System"
       className={cn(
         "fixed right-4 bottom-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-accent text-white shadow-[0_16px_36px_-12px_var(--color-accent)] transition-all duration-300 hover:scale-105 sm:right-6 sm:bottom-6",
         visible
@@ -35,9 +35,9 @@ const WhatsAppFloat = () => {
         className="absolute inset-0 rounded-full bg-accent animate-pulse-ring"
         aria-hidden="true"
       />
-      <MessageCircle className="relative size-6" aria-hidden="true" />
-    </a>
+      <Mail className="relative size-6" aria-hidden="true" />
+    </Link>
   );
 };
 
-export default WhatsAppFloat;
+export default ContactFloat;

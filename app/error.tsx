@@ -23,7 +23,7 @@ export default function ErrorPage({
       </h1>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
         An unexpected error occurred while loading this page. Please try again,
-        or contact us on WhatsApp if the problem continues.
+        or contact us if the problem continues.
       </p>
       <Button onClick={retry} size="lg" className="mt-8">
         <RotateCcw aria-hidden="true" />

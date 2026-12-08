@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 
-import { siteConfig, whatsappLink } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import { faqs, siteImages } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import FaqAccordion from "@/components/faq/FaqAccordion";
@@ -47,16 +48,10 @@ export default function FaqPage() {
                 </p>
                 <div className="mt-6 space-y-3">
                   <Button asChild size="lg" className="w-full">
-                    <a
-                      href={whatsappLink(
-                        "Assalam-o-Alaikum, I have a question about solar systems.",
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <Link href="/contact">
                       <MessageCircle aria-hidden="true" />
-                      Ask on WhatsApp
-                    </a>
+                      Ask a Question
+                    </Link>
                   </Button>
                   <Button
                     asChild
