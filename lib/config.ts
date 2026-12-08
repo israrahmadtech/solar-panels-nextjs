@@ -1,0 +1,30 @@
+/**
+ * Public site configuration for NRCS Solar System.
+ * Values come from the client brief (refrences/about-client.txt).
+ * No secrets belong in this file.
+ */
+export const siteConfig = {
+  name: "NRCS Solar System",
+  tagline: "Solar | Electrical | Electronics",
+  owner: "Nazir Muhammad",
+  description:
+    "NRCS Solar System provides residential, commercial and industrial solar systems, electrical and electronics products, installation, maintenance and repair services across Pakistan, including Khyber Pakhtunkhwa.",
+  phones: [
+    { label: "0333-9988467", href: "tel:+923339988467" },
+    { label: "0307-0520447", href: "tel:+923070520447" },
+  ],
+  // NOTE: confirm with the client which number is on WhatsApp.
+  whatsappNumber: "923339988467",
+  address: {
+    line: "Shop No. 5–6, Adnan Market, Near HBL Bank, Bara Bazar",
+    area: "Bara Bazar, Khyber Pakhtunkhwa, Pakistan",
+  },
+  serviceArea: "Throughout Pakistan, including Khyber Pakhtunkhwa",
+  facebookUrl: "https://www.facebook.com/profile.php?id=100067481920081",
+  googleReviewsUrl: "https://share.google/9wZzBoVPmPDq0ODsN",
+} as const;
+
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/${siteConfig.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}

@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NRCS Solar System — Website
 
-## Getting Started
+Marketing website for **NRCS Solar System**, a solar, electrical and
+electronics business based in Bara Bazar, Khyber Pakhtunkhwa, serving
+customers across Pakistan.
 
-First, run the development server:
+The site presents the business's solar services (residential, commercial and
+industrial systems; on-grid, off-grid and hybrid), core components (panels,
+inverters, batteries), installation/maintenance/repair support, and electrical
+and electronics products. Enquiries are handled through WhatsApp deep links
+and click-to-call buttons — there is no backend or database.
+
+## Tech stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS 4** (CSS-first theme tokens in `app/globals.css`)
+- **GSAP** + ScrollTrigger (via `@gsap/react`) for hero, scroll-reveal and
+  counter animations, with `prefers-reduced-motion` support
+- **React Hook Form** + **Yup** for the validated contact form
+- **Radix UI** primitives (Accordion, Slot) with **cva** button variants
+- **Lucide** icons, **react-hot-toast** feedback
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # ESLint
+```
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Purpose |
+| --- | --- |
+| `/` | Home — hero, services, system types, process, recent work, gallery, FAQ |
+| `/about` | Business story, values, process |
+| `/services` | Detailed service sections + structure-to-switch-on showcase |
+| `/solar-systems` | On-grid / off-grid / hybrid comparison, segments, components, sizing estimator |
+| `/faq` | Frequently asked questions |
+| `/contact` | Contact cards + WhatsApp enquiry form |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The repository follows the conventions in `Next_Rules.md`, adapted to the
+existing root layout (no `src/` folder — `app/`, `components/`, `lib/`,
+`types/` and `hooks/` live at the repo root, imported via `@/*`):
 
-## Deploy on Vercel
+- `app/` — routes only (thin server pages with metadata), plus `providers.tsx`
+- `components/ui/` — reusable UI primitives (Button)
+- `components/layout/` — Header, Footer, floating WhatsApp button
+- `components/shared/` — cross-page building blocks (Reveal, SectionHeading,
+  PageHero, CtaBand, ServiceCard, Logo)
+- `components/home|about|services|solar-systems|faq|contact/` — feature sections
+- `lib/config.ts` — business details (name, phones, WhatsApp number, address,
+  social links) and the WhatsApp link helper
+- `lib/constants.ts` — page content (services, system types, FAQs, gallery,
+  image paths)
+- `lib/contactValidation.ts` — contact form schema (Yup) and service options
+- `lib/utils.ts` — `cn()` class-name helper
+- `types/site.ts` — shared content types
+- `hooks/` — client hooks (e.g. reduced-motion preference)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Static libraries from the rules that are intentionally not used yet: TanStack
+Query / Axios (no API — content is local and static), Zustand (no global
+client state), Socket.IO / Firebase (no realtime features), next-themes (the
+design uses a fixed palette with dark sections), Framer Motion (GSAP is the
+animation library per project requirement).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Editing content
+
+- **Phone numbers, address, WhatsApp number, social links:** `lib/config.ts`
+- **Services, FAQs, system types, gallery, images:** `lib/constants.ts`
+- **Photos:** client photos live in `public/`; reference them from
+  `lib/constants.ts` (paths are URL-encoded there). Keep filenames unchanged.
+- **Colors and fonts:** theme tokens in `app/globals.css`; fonts (Sora +
+  Inter) are loaded in `app/layout.tsx`.
+
+## Deployment
+
+Any Node host that supports Next.js 16 works (e.g. Vercel). Before launch:
+
+1. Confirm which phone number is on WhatsApp and update `whatsappNumber` in
+   `lib/config.ts` if needed.
+2. Replace the text/SVG wordmark in `components/shared/Logo.tsx` with the
+   client's logo file if one is supplied.
+3. Add the production domain as `metadataBase` in `app/layout.tsx` and
+   generate `sitemap.xml` / `robots.txt` for the domain.
+4. Verify Google Business Profile reviews before adding any testimonials or
+   ratings to the site.
+
+## Reference material
+
+`refrences/` contains the client brief (`about-client.txt`) and saved
+reference pages used for design direction during the build. The site's code,
+copy and design are original; no reference theme assets are used.
