@@ -14,7 +14,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   // Generated shots are transparent PNGs served by the product-images
   // route; they must be shown whole (object-contain) on a light panel
   // instead of cropped like the client photos.
-  const isGenerated = image.src.startsWith("/api/product-images/");
+  const isGenerated = image.src.startsWith("/products/");
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-[0_20px_45px_-30px_rgb(0_51_122/0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_30px_60px_-28px_rgb(0_96_192/0.55)]">

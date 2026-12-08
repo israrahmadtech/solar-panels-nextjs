@@ -17,7 +17,7 @@ interface ProductGalleryProps {
 // route; they must be shown whole (object-contain) on a light panel
 // instead of cropped like the client photos.
 const isGeneratedImage = (src: string) =>
-  src.startsWith("/api/product-images/");
+  src.startsWith("/products/");
 
 const generatedPanelClass =
   "bg-gradient-to-br from-white via-sand to-accent/15";
