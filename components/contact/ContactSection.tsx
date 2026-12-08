@@ -14,7 +14,12 @@ import { siteImages } from "@/lib/constants";
 import ContactForm from "@/components/contact/ContactForm";
 import Reveal from "@/components/shared/Reveal";
 
-const ContactSection = () => {
+interface ContactSectionProps {
+  /** Prefilled form message, e.g. from a product page quote link. */
+  initialMessage?: string;
+}
+
+const ContactSection = ({ initialMessage }: ContactSectionProps) => {
   return (
     <section className="bg-background">
       <div className="container-x grid gap-10 py-16 lg:grid-cols-[1.4fr_1fr] lg:py-24 2xl:py-28">
@@ -29,7 +34,7 @@ const ContactSection = () => {
               quotation.
             </p>
             <div className="mt-7">
-              <ContactForm />
+              <ContactForm initialMessage={initialMessage} />
             </div>
           </div>
         </Reveal>
