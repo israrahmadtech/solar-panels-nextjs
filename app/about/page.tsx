@@ -11,7 +11,7 @@ import PageHero from "@/components/shared/PageHero";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "NRCS Solar System is a Bara Bazar, Khyber Pakhtunkhwa business led by Nazir Muhammad, providing solar systems, electrical and electronics products, installation, maintenance and repair across Pakistan.",
+    "Meet NRCS Solar System — a Bara Bazar, Khyber Pakhtunkhwa team led by Nazir Muhammad, designing, supplying and installing solar systems with electrical and electronics support across Pakistan.",
 };
 
 export default function AboutPage() {

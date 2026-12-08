@@ -12,7 +12,7 @@ import PageHero from "@/components/shared/PageHero";
 export const metadata: Metadata = {
   title: "Solar Systems",
   description:
-    "Compare on-grid, off-grid and hybrid solar systems from NRCS Solar System. Systems for homes, shops, offices and industry across Pakistan, with panels, inverters and batteries matched to your load.",
+    "Compare on-grid, off-grid and hybrid solar systems side by side, estimate your load with our sizing guide, and get panels, inverters and batteries matched to your home, shop, office or factory.",
 };
 
 export default function SolarSystemsPage() {

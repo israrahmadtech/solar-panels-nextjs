@@ -24,16 +24,27 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      {/* 1. Hero — full-viewport intro with trust chips + bill card */}
       <Hero image={siteImages.hero} imageAlt={siteImages.heroAlt} />
+      {/* 2. Service marquee (deep blue band) */}
       <Marquee />
+      {/* 3. Brief-derived counters */}
       <StatsBand />
+      {/* 4. What we do */}
       <ServicesPreview />
+      {/* 5. Interactive on-grid / off-grid / hybrid explorer */}
       <SystemsPreview />
+      {/* 6. Why choose NRCS (parallax collage + checklist) */}
       <WhyUs image={siteImages.whyUs} imageAlt={siteImages.whyUsAlt} />
+      {/* 7. Five-step process with scroll-drawn progress line */}
       <ProcessSection />
+      {/* 8. Recent work (pinned horizontal strip on lg+) */}
       <Showcase items={showcaseItems} />
+      {/* 9. Photo gallery (masonry + lightbox) */}
       <Gallery images={galleryImages} />
+      {/* 10. FAQ preview */}
       <FaqPreview />
+      {/* 11. Closing call to action */}
       <CtaBand />
     </>
   );

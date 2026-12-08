@@ -33,7 +33,7 @@ const ServiceCard = ({ service, href = "/services" }: ServiceCardProps) => {
   return (
     <article
       data-reveal-item
-      className="group overflow-hidden rounded-3xl border border-border bg-card shadow-[0_18px_45px_-30px_rgb(10_30_46/0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-28px_rgb(10_30_46/0.5)]"
+      className="group overflow-hidden rounded-3xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-card-hover"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
@@ -44,16 +44,16 @@ const ServiceCard = ({ service, href = "/services" }: ServiceCardProps) => {
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-ink/65 via-deep/20 to-transparent"
           aria-hidden="true"
         />
-        <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-lg">
+        <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-2xl bg-[linear-gradient(135deg,#F59E0B_0%,#F97316_100%)] text-solar-foreground shadow-[0_12px_24px_-10px_rgb(245_158_11/0.7)] transition-transform duration-300 group-hover:-translate-y-0.5">
           <Icon className="size-6" aria-hidden="true" />
         </span>
       </div>
 
-      <div className="p-6">
-        <h3 className="font-display text-xl font-bold text-foreground">
+      <div className="p-6 lg:p-7">
+        <h3 className="font-display text-xl font-bold text-foreground lg:text-2xl">
           {service.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -72,10 +72,12 @@ const ServiceCard = ({ service, href = "/services" }: ServiceCardProps) => {
         </ul>
         <Link
           href={href}
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-ink"
+          className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-deep transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           Learn more
-          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          <span className="grid size-6 place-items-center rounded-full bg-solar/15 text-solar transition-all duration-300 group-hover:bg-solar group-hover:text-solar-foreground">
+            <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px" aria-hidden="true" />
+          </span>
         </Link>
       </div>
     </article>

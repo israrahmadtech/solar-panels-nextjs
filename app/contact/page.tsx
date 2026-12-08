@@ -9,7 +9,7 @@ import PageHero from "@/components/shared/PageHero";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact NRCS Solar System at Shop No. 5-6, Adnan Market, Near HBL Bank, Bara Bazar. Call 0333-9988467 or 0307-0520447, or send an enquiry for a free solar quotation. Serving across Pakistan.",
+    "Get a free solar quotation from NRCS Solar System, Shop No. 5–6, Adnan Market, Near HBL Bank, Bara Bazar. Call 0333-9988467 or 0307-0520447, email, or send an online enquiry. Serving across Pakistan.",
 };
 
 export default function ContactPage() {

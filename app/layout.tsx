@@ -37,17 +37,31 @@ export const metadata: Metadata = {
     "electronics products",
   ],
   category: "Solar energy",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_PK",
     siteName: siteConfig.name,
     title: "NRCS Solar System | Solar, Electrical & Electronics in Pakistan",
     description: siteConfig.description,
+    images: [
+      {
+        url: "/logo.png",
+        width: 2172,
+        height: 724,
+        alt: "NRCS Solar System",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "NRCS Solar System | Solar, Electrical & Electronics in Pakistan",
     description: siteConfig.description,
+    images: ["/logo.png"],
   },
   robots: {
     index: true,

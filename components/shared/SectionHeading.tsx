@@ -1,3 +1,5 @@
+import { Sun } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -27,19 +29,18 @@ const SectionHeading = ({
     >
       <p
         className={cn(
-          "mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase",
-          dark ? "text-primary" : "text-primary",
+          "mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[0.7rem] font-bold tracking-[0.22em] uppercase ring-1",
+          dark
+            ? "bg-white/10 text-accent ring-white/15"
+            : "bg-sand text-deep ring-accent/25",
         )}
       >
-        <span className="inline-block h-px w-8 bg-primary" aria-hidden="true" />
+        <Sun className="size-3.5 shrink-0 text-solar" aria-hidden="true" />
         {eyebrow}
-        {align === "center" && (
-          <span className="inline-block h-px w-8 bg-primary" aria-hidden="true" />
-        )}
       </p>
       <h2
         className={cn(
-          "font-display text-3xl leading-tight font-bold text-balance sm:text-4xl lg:text-[2.75rem]",
+          "font-display text-3xl leading-[1.12] font-bold text-balance sm:text-4xl lg:text-5xl xl:text-[3.25rem] 2xl:text-6xl",
           dark ? "text-white" : "text-foreground",
         )}
       >
@@ -48,7 +49,7 @@ const SectionHeading = ({
       {description && (
         <p
           className={cn(
-            "mt-4 text-base leading-relaxed sm:text-lg",
+            "mt-4 text-base leading-relaxed sm:text-lg lg:text-xl",
             dark ? "text-white/70" : "text-muted-foreground",
           )}
         >
