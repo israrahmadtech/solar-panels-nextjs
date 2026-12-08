@@ -2,9 +2,11 @@
  * NRCS Solar System product catalog.
  *
  * Quote-only catalog built from the client's real business (solar panels,
- * inverters, batteries, structures and accessories, complete packages, and
- * electrical/electronics products) and illustrated with the client's own
- * installation photos. No prices, ratings or stock claims are shown:
+ * inverters, charge controllers, batteries, structures and accessories,
+ * complete packages, and electrical/electronics products). Products are
+ * illustrated with generated product shots alongside the client's own
+ * installation photos, so customers can see both the equipment class and
+ * real NRCS work. No prices, ratings or stock claims are shown:
  * specifications are category-typical classes, and the exact model, brand
  * and price are confirmed on enquiry.
  */
@@ -35,6 +37,7 @@ export interface Product {
 export const productCategories = [
   "Solar Panels",
   "Inverters",
+  "Charge Controllers",
   "Batteries",
   "Structures & Accessories",
   "Complete Packages",
@@ -71,6 +74,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Offices", "Small commercial rooftops"],
     images: [
+      { src: "/api/product-images/monocrystalline-solar-panel.png", alt: "Monocrystalline solar panel product view" },
       { src: "/images/solar-panels-closeup.jpeg", alt: "Close-up of installed solar panels on a rooftop" },
       { src: "/images/rooftop-array-blue-sky.jpeg", alt: "Rooftop solar array under a clear blue sky" },
       { src: "/images/rooftop-solar-array.jpeg", alt: "Rooftop solar panel array installed by NRCS" },
@@ -129,6 +133,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Clinics", "Small offices"],
     images: [
+      { src: "/api/product-images/hybrid-solar-inverter.png", alt: "Hybrid solar inverter product view" },
       { src: "/images/knox-inverter-battery-pair.jpeg", alt: "Hybrid inverter and battery pair installed at a home" },
       { src: "/images/inverter-installation-smile.jpeg", alt: "NRCS installer beside a completed inverter setup" },
       { src: "/images/inverter-setup.jpeg", alt: "Inverter and battery setup installed indoors" },
@@ -162,7 +167,7 @@ export const products: Product[] = [
       { src: "/images/knox-inverter-service.jpeg", alt: "Technician servicing an inverter and battery setup" },
       { src: "/images/rooftop-array-brick-wall.jpeg", alt: "Rooftop solar array on a brick-walled home" },
     ],
-    related: ["tubular-solar-battery", "monocrystalline-solar-panel", "complete-home-solar-package"],
+    related: ["tubular-solar-battery", "monocrystalline-solar-panel", "complete-home-solar-package", "mppt-solar-charge-controller"],
   },
   {
     slug: "commercial-on-grid-inverter",
@@ -187,11 +192,41 @@ export const products: Product[] = [
     ],
     suitableFor: ["Factories", "Warehouses", "Schools", "Commercial buildings"],
     images: [
+      { src: "/api/product-images/commercial-on-grid-inverter.png", alt: "Commercial on-grid solar inverter product view" },
       { src: "/images/commercial-inverters-owner.jpeg", alt: "NRCS owner standing between large commercial inverters" },
       { src: "/images/inverter-showroom-wall.jpeg", alt: "Wall of inverters at the NRCS shop" },
       { src: "/images/commercial-field-installation.jpeg", alt: "Commercial solar field feeding a large inverter" },
     ],
     related: ["commercial-industrial-solar-package", "bifacial-solar-panel", "lithium-wall-mount-battery"],
+  },
+  {
+    slug: "mppt-solar-charge-controller",
+    name: "MPPT Solar Charge Controller",
+    category: "Charge Controllers",
+    tagline: "Maximum-power charging for off-grid panels and battery banks.",
+    description:
+      "For off-grid and small solar systems around Bara Bazar, Peshawar and across KP, an MPPT charge controller sits between your panels and batteries and draws the most usable charging power from the array through the day. It is the right choice when panels and battery voltage do not match directly, or when you want stronger charging on cooler mornings and in changing light. We size the controller current to your panel array and battery bank, and can also advise on simpler PWM options for very small systems.",
+    features: [
+      "Tracks the panels' maximum power point for stronger battery charging",
+      "Charges tubular and compatible battery banks in a controlled way",
+      "Protection features on common models in this class, including overcharge protection",
+      "LCD display class on common models for voltage and charging status",
+      "PWM controller options available for small systems where MPPT is not needed",
+    ],
+    specs: [
+      { label: "Controller class", value: "MPPT solar charge controller" },
+      { label: "Current classes", value: "20A-100A class" },
+      { label: "System voltage", value: "12/24/48V auto-recognition class" },
+      { label: "Display", value: "LCD display class on common models" },
+      { label: "Small-system option", value: "PWM controller options for small systems" },
+    ],
+    suitableFor: ["Homes", "Off-grid systems", "Farms", "Small shops"],
+    images: [
+      { src: "/api/product-images/mppt-charge-controller.png", alt: "MPPT solar charge controller product view" },
+      { src: "/images/rooftop-panel-wiring.jpeg", alt: "Technician wiring rooftop solar panels" },
+      { src: "/images/inverter-setup.jpeg", alt: "Inverter and battery setup installed indoors" },
+    ],
+    related: ["monocrystalline-solar-panel", "tubular-solar-battery", "off-grid-solar-inverter"],
   },
   {
     slug: "tubular-solar-battery",
@@ -216,11 +251,12 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Offices", "Off-grid systems"],
     images: [
+      { src: "/api/product-images/tubular-solar-battery.png", alt: "Tubular solar battery product view" },
       { src: "/images/knox-inverter-service.jpeg", alt: "Inverter and tubular battery setup being serviced" },
       { src: "/images/inverter-battery-install.jpeg", alt: "Battery bank installed with an inverter" },
       { src: "/images/knox-inverter-battery-pair.jpeg", alt: "Inverter paired with a solar battery at a home" },
     ],
-    related: ["hybrid-solar-inverter", "off-grid-solar-inverter", "complete-home-solar-package"],
+    related: ["hybrid-solar-inverter", "off-grid-solar-inverter", "complete-home-solar-package", "mppt-solar-charge-controller"],
   },
   {
     slug: "lithium-wall-mount-battery",
@@ -245,6 +281,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Offices", "Clinics", "Businesses"],
     images: [
+      { src: "/api/product-images/lithium-wall-mount-battery.png", alt: "Wall-mount lithium solar battery product view" },
       { src: "/images/inverter-showroom-wall.jpeg", alt: "Inverter and battery display wall at the NRCS shop" },
       { src: "/images/inverter-setup.jpeg", alt: "Clean indoor inverter and battery installation" },
       { src: "/images/shop-office.jpeg", alt: "Inside the NRCS shop office in Bara Bazar" },
@@ -274,6 +311,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Farms", "Tube wells", "Village water supply", "Homes"],
     images: [
+      { src: "/api/product-images/solar-water-pump.png", alt: "Solar water pump product view" },
       { src: "/images/ground-mount-installation.jpeg", alt: "Worker fixing ground-mount footings for a solar array" },
       { src: "/images/rocky-hillside-panels.jpeg", alt: "Solar panels installed on rocky hillside land" },
       { src: "/images/hillside-solar-home.jpeg", alt: "Solar array serving a hillside home" },
@@ -303,6 +341,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Homes", "Shops", "Warehouses", "Commercial roofs"],
     images: [
+      { src: "/api/product-images/mounting-structure-bracket.png", alt: "Galvanized solar mounting structure bracket product view" },
       { src: "/images/steel-mounting-frame.jpeg", alt: "Galvanized steel mounting frame before panels are fitted" },
       { src: "/images/finished-rooftop-array.jpeg", alt: "Finished rooftop array on its mounting structure" },
       { src: "/images/rooftop-panels-workers.jpeg", alt: "Workers fitting panels onto a rooftop structure" },
@@ -333,6 +372,7 @@ export const products: Product[] = [
     suitableFor: ["Farms", "Commercial fields", "Pump systems", "Hillside sites"],
     images: [
       { src: "/images/ground-mount-structure.jpeg", alt: "Underside view of a ground-mounted solar structure" },
+      { src: "/api/product-images/mounting-structure-bracket.png", alt: "Galvanized solar mounting structure bracket product view" },
       { src: "/images/hillside-array-underside.jpeg", alt: "Ground-mounted array structure on a hillside" },
       { src: "/images/ground-mount-installation.jpeg", alt: "Installing footings for a ground-mounted array" },
     ],
@@ -361,6 +401,7 @@ export const products: Product[] = [
     ],
     suitableFor: ["Electricians", "Home systems", "Repairs", "System expansions"],
     images: [
+      { src: "/api/product-images/solar-cable-connectors.png", alt: "Solar cable and MC4 connectors product view" },
       { src: "/images/rooftop-panel-wiring.jpeg", alt: "Technician wiring rooftop solar panels" },
       { src: "/images/rooftop-installation-work.jpeg", alt: "Installation work in progress on a rooftop array" },
       { src: "/images/steel-mounting-frame.jpeg", alt: "Mounting frame ready for panel wiring" },
@@ -391,10 +432,11 @@ export const products: Product[] = [
     suitableFor: ["Homes", "Small shops", "Offices", "Clinics"],
     images: [
       { src: "/images/finished-rooftop-array.jpeg", alt: "Finished home rooftop solar package" },
+      { src: "/api/product-images/monocrystalline-solar-panel.png", alt: "Monocrystalline solar panel product view" },
       { src: "/images/rooftop-array-blue-sky.jpeg", alt: "Home rooftop array under a blue sky" },
       { src: "/images/hillside-solar-team.jpeg", alt: "NRCS team with a completed hillside home array" },
     ],
-    related: ["hybrid-solar-inverter", "monocrystalline-solar-panel", "tubular-solar-battery"],
+    related: ["hybrid-solar-inverter", "monocrystalline-solar-panel", "tubular-solar-battery", "solar-dc-fan"],
   },
   {
     slug: "commercial-industrial-solar-package",
@@ -450,9 +492,68 @@ export const products: Product[] = [
     images: [
       { src: "/images/solar-panel-warehouse.jpeg", alt: "Stock of panels and electrical products in our warehouse" },
       { src: "/images/shop-office.jpeg", alt: "Inside the NRCS shop in Bara Bazar" },
+      { src: "/api/product-images/solar-dc-fan.png", alt: "Solar DC fan product view" },
       { src: "/images/shop-owner-desk.jpeg", alt: "NRCS owner at the shop desk" },
     ],
-    related: ["solar-cable-connectors-protection", "complete-home-solar-package", "hybrid-solar-inverter"],
+    related: ["solar-cable-connectors-protection", "complete-home-solar-package", "hybrid-solar-inverter", "solar-dc-fan", "solar-street-light"],
+  },
+  {
+    slug: "solar-dc-fan",
+    name: "Solar DC Fan",
+    category: "Electrical & Electronics",
+    tagline: "Low-wattage DC cooling that keeps running through load-shedding.",
+    description:
+      "When load-shedding hits during a Peshawar summer, a solar DC fan keeps air moving without draining your battery the way a regular AC fan does. These low-wattage fans run from a 12V solar and battery setup, so they pair naturally with the home systems we install across Bara Bazar and KP and help your backup hours stretch further. They suit bedrooms, shops, hostels and offices where cooling matters most during outages, and our shop can advise on the right fan class for your battery size.",
+    features: [
+      "Low-wattage DC motor class that sips battery power",
+      "Runs on a 12V solar and battery class supply",
+      "DC pedestal and table fan classes for rooms and counters",
+      "Multi-speed control class for day and night use",
+      "Backup cooling for load-shedding hours at home or in the shop",
+    ],
+    specs: [
+      { label: "Fan classes", value: "DC pedestal and table fan classes" },
+      { label: "Power class", value: "12V solar and battery class" },
+      { label: "Consumption", value: "Low-wattage DC class" },
+      { label: "Use", value: "Load-shedding backup for homes and shops" },
+      { label: "Control", value: "Multi-speed class" },
+    ],
+    suitableFor: ["Homes", "Shops", "Hostels", "Offices"],
+    images: [
+      { src: "/api/product-images/solar-dc-fan.png", alt: "Solar DC fan product view" },
+      { src: "/images/shop-office.jpeg", alt: "Inside the NRCS shop in Bara Bazar" },
+      { src: "/images/hillside-solar-home.jpeg", alt: "Solar array serving a hillside home" },
+    ],
+    related: ["complete-home-solar-package", "tubular-solar-battery", "electrical-products-accessories"],
+  },
+  {
+    slug: "solar-street-light",
+    name: "Solar Street Light",
+    category: "Electrical & Electronics",
+    tagline: "All-in-one solar lighting for streets, yards and farm paths.",
+    description:
+      "An all-in-one solar street light puts the panel, battery and LED lamp in a single unit, so a street, home yard, farm path or school ground around Bara Bazar, Peshawar and KP can be lit without trenching cables or depending on grid supply. The built-in sensor switches the light on at dusk and off at dawn, charging again through the day. Our team can advise on pole or wall mounting for your site and fit the light as part of a wider solar job.",
+    features: [
+      "All-in-one design with built-in solar panel and battery",
+      "Dusk-to-dawn automatic sensor class, no manual switching",
+      "Pole and wall mounting options for different sites",
+      "No grid wiring needed for streets, yards and paths",
+      "Fitted by our team as part of your solar installation",
+    ],
+    specs: [
+      { label: "Light class", value: "All-in-one solar LED street light class" },
+      { label: "Sensor", value: "Dusk-to-dawn automatic sensor class" },
+      { label: "Mounting", value: "Pole and wall mounting options" },
+      { label: "Power", value: "Built-in solar panel and battery class" },
+      { label: "Use", value: "Streets, homes, farms and yards" },
+    ],
+    suitableFor: ["Streets", "Homes", "Farms", "Schools"],
+    images: [
+      { src: "/api/product-images/solar-street-light.png", alt: "All-in-one solar street light product view" },
+      { src: "/images/ground-mounted-solar-hero.jpeg", alt: "Ground-mounted solar array with mountains behind" },
+      { src: "/images/hillside-solar-home.jpeg", alt: "Solar array serving a hillside home" },
+    ],
+    related: ["electrical-products-accessories", "ground-mount-solar-structure", "complete-home-solar-package"],
   },
 ];
 
