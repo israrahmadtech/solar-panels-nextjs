@@ -25,7 +25,7 @@ export default function ErrorPage({
         className="absolute -top-32 right-0 h-80 w-80 rounded-full bg-primary/30 blur-3xl"
         aria-hidden="true"
       />
-      <div className="relative mx-auto flex max-w-2xl flex-col items-center px-4 pt-44 pb-24 text-center sm:px-6 lg:pb-32">
+      <div className="relative mx-auto flex max-w-2xl flex-col items-center px-4 pt-28 pb-24 text-center sm:px-6 lg:pb-32">
         <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
           Something went wrong
         </h1>

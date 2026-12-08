@@ -3,7 +3,7 @@ const Loading = () => {
     <section
       aria-label="Loading"
       aria-busy="true"
-      className="container-x pt-44 pb-24 lg:pb-32"
+      className="container-x pt-28 pb-24 lg:pb-32"
     >
       <div className="mx-auto max-w-3xl text-center">
         <div

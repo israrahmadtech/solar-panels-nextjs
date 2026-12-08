@@ -71,7 +71,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           className="absolute -top-24 right-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
           aria-hidden="true"
         />
-        <div className="container-x relative pt-36 pb-12 sm:pt-40 lg:pt-48 lg:pb-16 2xl:pt-56">
+        <div className="container-x relative pt-[4.5rem] pb-12 sm:pt-13 lg:pt-19 lg:pb-16 2xl:pt-27">
           <Reveal>
             <nav
               aria-label="Breadcrumb"

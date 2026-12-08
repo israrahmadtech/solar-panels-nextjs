@@ -14,19 +14,30 @@ import Logo from "@/components/shared/Logo";
 const Header = () => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
+  const lastYRef = useRef(0);
 
   useEffect(() => {
     let ticking = false;
     const update = () => {
       ticking = false;
-      setScrolled(window.scrollY > 24);
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // Hide while scrolling down (past the header's own height),
+      // bring it back as soon as the user scrolls up.
+      if (y > 160 && y > lastYRef.current + 4) {
+        setHidden(true);
+      } else if (y < lastYRef.current - 4 || y <= 160) {
+        setHidden(false);
+      }
+      lastYRef.current = y;
       // Scroll progress bar: plain scroll listener, no GSAP needed.
       const bar = progressRef.current;
       if (bar) {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+        const progress = max > 0 ? Math.min(y / max, 1) : 0;
         bar.style.transform = `scaleX(${progress})`;
       }
     };
@@ -49,7 +60,16 @@ const Header = () => {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      onFocus={() => setHidden(false)}
+      className={cn(
+        // Sticky with a negative top offset on md+ so the utility bar
+        // scrolls away and only the main bar sticks. Scrolling down
+        // slides the whole header out of view; scrolling up returns it.
+        "sticky top-0 z-50 transition-transform duration-300 ease-out md:-top-9",
+        hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
+      )}
+    >
       {/* Top utility bar */}
       <div className="hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,var(--color-deep)_60%,var(--color-primary)_130%)] text-white md:block">
         <div className="container-x flex h-9 items-center justify-between text-xs">

@@ -16,7 +16,7 @@ export default function NotFound() {
         className="absolute -bottom-40 left-0 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
         aria-hidden="true"
       />
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 pt-44 pb-24 text-center sm:px-6 lg:pb-32">
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 pt-28 pb-24 text-center sm:px-6 lg:pb-32">
         <p className="font-display text-gradient-solar text-7xl font-extrabold tabular-nums sm:text-8xl lg:text-9xl">
           404
         </p>
