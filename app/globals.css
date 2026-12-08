@@ -92,8 +92,10 @@
 }
 
 @layer base {
+  /* Smooth scrolling is handled by Lenis (see SmoothScroll); CSS
+     scroll-behavior stays auto so the two never fight. */
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {

@@ -171,7 +171,7 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
         <div className="bg-panel-grid absolute inset-0" />
       </div>
 
-      <div className="container-x relative flex flex-1 flex-col justify-center pt-36 pb-24 sm:pt-40 lg:pt-44 lg:pb-28">
+      <div className="container-x relative flex flex-1 flex-col justify-center pt-[4.5rem] pb-24 sm:pt-13 lg:pt-15 lg:pb-28">
         <div className="grid items-end gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
           <div className="max-w-3xl xl:max-w-4xl 2xl:max-w-5xl">
             <p

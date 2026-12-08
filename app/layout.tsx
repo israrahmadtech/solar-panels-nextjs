@@ -4,6 +4,7 @@ import { Inter, Sora } from "next/font/google";
 import { siteConfig } from "@/lib/config";
 import Providers from "@/app/providers";
 import Header from "@/components/layout/Header";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import Footer from "@/components/layout/Footer";
 import ContactFloat from "@/components/layout/WhatsAppFloat";
 import "./globals.css";
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
         <Providers>
+          <SmoothScroll />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
