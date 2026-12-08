@@ -46,8 +46,10 @@ npm run lint    # ESLint
 | `/about` | Business story, values, process |
 | `/services` | Detailed service sections + structure-to-switch-on showcase |
 | `/solar-systems` | On-grid / off-grid / hybrid comparison, segments, components, sizing estimator |
+| `/products` | Quote-only product catalog with category filters and search |
+| `/products/[slug]` | Product detail: gallery, features, typical specs, quote panel, related products |
 | `/faq` | Frequently asked questions |
-| `/contact` | Contact cards + email enquiry form (FormSubmit) |
+| `/contact` | Contact cards + email enquiry form (FormSubmit); `?product=<slug>` prefills a product quote message |
 
 ## Project structure
 
@@ -67,6 +69,8 @@ existing root layout (no `src/` folder — `app/`, `components/`, `lib/`,
   FormSubmit's AJAX endpoint
 - `lib/constants.ts` — page content (services, system types, FAQs, gallery,
   image paths)
+- `lib/products.ts` — quote-only product catalog (14 products; typical
+  specification classes only, exact model/brand/price confirmed on enquiry)
 - `lib/contactValidation.ts` — contact form schema (Yup) and service options
 - `lib/utils.ts` — `cn()` class-name helper
 - `types/site.ts` — shared content types

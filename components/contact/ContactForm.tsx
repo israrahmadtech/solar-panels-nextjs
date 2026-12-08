@@ -25,7 +25,12 @@ const errorClasses = "mt-1.5 text-sm font-medium text-red-600";
 const errorInputClasses =
   "border-red-400 focus:border-red-500 focus:ring-red-200";
 
-const ContactForm = () => {
+interface ContactFormProps {
+  /** Prefilled message, e.g. when arriving from a product page. */
+  initialMessage?: string;
+}
+
+const ContactForm = ({ initialMessage = "" }: ContactFormProps) => {
   const [submitted, setSubmitted] = useState(false);
   const {
     register,
@@ -40,7 +45,7 @@ const ContactForm = () => {
       email: "",
       service: "",
       city: "",
-      message: "",
+      message: initialMessage,
     },
   });
 
