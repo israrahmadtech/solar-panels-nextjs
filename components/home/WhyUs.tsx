@@ -100,7 +100,7 @@ const WhyUs = ({ image, imageAlt }: WhyUsProps) => {
       <div className="container-x grid items-center gap-14 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28 2xl:py-32">
         {/* Image collage with parallax layers */}
         <Reveal className="relative">
-          <div className="relative">
+          <div className="relative scale-100 lg:scale-90 2xl:scale-100">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_30px_70px_-35px_rgb(0_51_122/0.55)] sm:aspect-[5/4] lg:aspect-[4/5]">
               <div data-parallax-main className="absolute -inset-y-[7%] inset-x-0">
                 <Image
@@ -158,29 +158,29 @@ const WhyUs = ({ image, imageAlt }: WhyUsProps) => {
           </div>
         </Reveal>
 
-        <div>
+        <div className="">
           <Reveal>
-            <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-primary uppercase">
+            <p className="mb-2 2xl:mb-4 inline-flex items-center gap-2 text-[11px] 2xl:text-xs font-bold tracking-[0.22em] text-primary uppercase">
               <span className="inline-block h-px w-8 bg-primary" aria-hidden="true" />
               Why Choose NRCS
             </p>
-            <h2 className="font-display text-3xl leading-tight font-bold text-balance text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="font-display text-3xl leading-tight font-bold text-balance text-foreground lg:text-4xl 2xl:text-5xl">
               A local team that treats your system{" "}
               <span className="text-gradient-solar">like our own</span>
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-2 2xl:mt-4 max-w-xl text-base leading-relaxed text-muted-foreground 2xl:text-lg">
               From the first survey to years of after-support, one accountable
               team handles your panels, inverter, batteries, wiring and parts.
             </p>
           </Reveal>
 
-          <Reveal stagger className="mt-9">
+          <Reveal stagger className="mt-6 2xl:mt-9">
             <ul className="space-y-3">
               {reasons.map((reason) => (
                 <li
                   key={reason.title}
                   data-reveal-item
-                  className="flex items-start gap-4 rounded-3xl border border-border bg-card p-5 shadow-[0_16px_40px_-30px_rgb(0_51_122/0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgb(0_96_192/0.45)]"
+                  className="flex items-start gap-4 rounded-3xl border border-border bg-card p-4 2xl:p-5 shadow-[0_16px_40px_-30px_rgb(0_51_122/0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgb(0_96_192/0.45)]"
                 >
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                     <Check className="size-5" aria-hidden="true" />
@@ -189,7 +189,7 @@ const WhyUs = ({ image, imageAlt }: WhyUsProps) => {
                     <span className="font-display block text-base font-bold text-foreground">
                       {reason.title}
                     </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                    <span className="2xl:mt-1 block text-xs 2xl:text-sm leading-relaxed text-muted-foreground">
                       {reason.summary}
                     </span>
                   </span>
@@ -198,7 +198,7 @@ const WhyUs = ({ image, imageAlt }: WhyUsProps) => {
             </ul>
           </Reveal>
 
-          <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <Reveal className="mt-4 2xl:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button asChild size="lg">
               <Link href="/about">
                 More About NRCS

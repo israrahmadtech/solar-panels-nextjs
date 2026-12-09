@@ -60,16 +60,16 @@ const ProductCard = ({ product }: ProductCardProps) => {
             />
           </>
         )}
-        <span className="absolute top-4 left-4 z-10 rounded-full bg-ink/70 px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.16em] text-white uppercase backdrop-blur">
+        <span className="absolute top-4 left-4 z-10 rounded-full bg-ink/70 px-3 py-1.5 text-[8px] 2xl:text-[0.65rem] font-bold tracking-[0.16em] text-white uppercase backdrop-blur">
           {product.category}
         </span>
-        <span className="absolute right-4 bottom-4 z-10 rounded-full bg-solar px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.16em] text-solar-foreground uppercase">
+        <span className="absolute right-4 bottom-4 z-10 rounded-full bg-solar px-3 py-1.5 text-[9px] 2xl:text-[0.65rem] font-bold tracking-[0.16em] text-solar-foreground uppercase">
           Quote only
         </span>
       </Link>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-display text-lg leading-snug font-bold text-foreground sm:text-xl">
+      <div className="flex flex-1 flex-col p-5 2xl:p-6">
+        <h3 className="font-display text-lg leading-snug font-bold text-foreground sm:text-lg 2xl:text-xl">
           <Link
             href={`/products/${product.slug}`}
             className="transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
@@ -77,12 +77,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
             {product.name}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 flex-1 text-xs 2xl:text-sm leading-relaxed text-muted-foreground">
           {product.tagline}
         </p>
-        <div className="mt-5 flex flex-wrap gap-2.5">
+        <div className="mt-5 flex gap-2">
           <Button asChild size="sm" variant="secondary">
-            <Link href={`/products/${product.slug}`}>
+            <Link className="flex gap-1" href={`/products/${product.slug}`}>
               View Details
               <ArrowRight aria-hidden="true" />
             </Link>

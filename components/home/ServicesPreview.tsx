@@ -10,7 +10,7 @@ import ServiceCard from "@/components/shared/ServiceCard";
 const ServicesPreview = () => {
   return (
     <section className="bg-background">
-      <div className="container-x py-20 lg:py-28 2xl:py-32">
+      <div className="container-x py-20 lg:py-20 2xl:py-32">
         <Reveal>
           <SectionHeading
             eyebrow="What We Do"
@@ -24,7 +24,7 @@ const ServicesPreview = () => {
           />
         </Reveal>
 
-        <Reveal stagger className="mt-14">
+        <Reveal stagger className="mt-6 2xl:mt-14">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:gap-8">
             {services.map((service) => (
               <ServiceCard key={service.id} service={service} />
@@ -32,14 +32,14 @@ const ServicesPreview = () => {
           </div>
         </Reveal>
 
-        <Reveal className="mt-12 flex flex-col items-center gap-4 text-center">
+        <Reveal className="mt-8 2xl:mt-12 flex flex-col items-center gap-4 text-center">
           <Button asChild size="lg">
             <Link href="/services">
               View All Services
               <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs 2xl:text-sm text-muted-foreground">
             Not sure which service fits your load?{" "}
             <Link
               href="/contact"

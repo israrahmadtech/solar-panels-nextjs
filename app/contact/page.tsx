@@ -47,10 +47,12 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
         imageAlt={siteImages.contactHeroAlt}
         breadcrumb="Contact"
       />
-      <ContactCards />
-      <Suspense fallback={<ContactSection />}>
-        <ContactSectionWithProduct searchParams={searchParams} />
-      </Suspense>
+      <div className="scale-100 lg:scale-85 2xl:scale-100">
+        <ContactCards />
+        <Suspense fallback={<ContactSection />}>
+          <ContactSectionWithProduct searchParams={searchParams} />
+        </Suspense>
+      </div>
       <CtaBand
         title="Prefer to talk it through first?"
         description="Call us and describe your home, shop or factory load — we will guide you on system type, size and next steps."

@@ -34,7 +34,7 @@ const PopularProducts = () => {
 
         <Reveal
           stagger
-          className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
+          className="mt-6 2xl:mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
         >
           {popular.map((product) => (
             <div key={product.slug} data-reveal-item className="h-full">
@@ -43,7 +43,7 @@ const PopularProducts = () => {
           ))}
         </Reveal>
 
-        <Reveal className="mt-10 text-center">
+        <Reveal className="mt-8 2xl:mt-10 text-center">
           <Button asChild size="lg" variant="secondary">
             <Link href="/products">
               Browse all products

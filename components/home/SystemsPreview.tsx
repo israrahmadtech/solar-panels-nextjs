@@ -172,7 +172,7 @@ const SystemsPreview = () => {
           />
         </Reveal>
 
-        <Reveal className="mt-12">
+        <Reveal className="mt-6 2xl:mt-12">
           <div
             ref={tablistRef}
             role="tablist"
@@ -199,7 +199,7 @@ const SystemsPreview = () => {
                 tabIndex={activeId === system.id ? 0 : -1}
                 onClick={() => setActiveId(system.id)}
                 className={cn(
-                  "relative z-10 min-h-11 flex-1 rounded-full px-5 py-3 text-sm font-bold whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                  "relative z-10 min-h-11 flex-1 rounded-full px-3 2xl:px-5 py-2 2xl:py-3 text-sm font-bold whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   activeId === system.id
                     ? "text-white"
                     : "text-white/70 hover:text-white",
@@ -216,7 +216,7 @@ const SystemsPreview = () => {
           id="system-panel"
           role="tabpanel"
           aria-labelledby={`system-tab-${active.id}`}
-          className="mx-auto mt-10 grid max-w-6xl items-center gap-10 rounded-[2rem] border border-white/12 bg-white/5 p-6 shadow-[0_35px_80px_-40px_rgb(0_0_0/0.7)] backdrop-blur-xl sm:p-10 lg:grid-cols-2 2xl:max-w-7xl"
+          className="mx-auto mt-6 2xl:mt-10 grid max-w-6xl items-center gap-10 rounded-[2rem] border border-white/12 bg-white/5 px-10 py-6 shadow-[0_35px_80px_-40px_rgb(0_0_0/0.7)] backdrop-blur-xl 2xl:p-10 lg:grid-cols-2 2xl:max-w-7xl"
         >
           <div data-system-copy>
             <p className="text-xs font-bold tracking-[0.22em] text-accent uppercase">
@@ -252,7 +252,7 @@ const SystemsPreview = () => {
             </Button>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-5 scale-100 lg:scale-90 2xl:scale-100">
             {/* Crossfading system photo */}
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
               {systemTypes.map((system) => {

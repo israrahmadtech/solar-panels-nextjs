@@ -63,9 +63,6 @@ const Header = () => {
     <header
       onFocus={() => setHidden(false)}
       className={cn(
-        // Sticky with a negative top offset on md+ so the utility bar
-        // scrolls away and only the main bar sticks. Scrolling down
-        // slides the whole header out of view; scrolling up returns it.
         "sticky top-0 z-50 transition-transform duration-300 ease-out md:-top-9",
         hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
       )}
@@ -101,7 +98,7 @@ const Header = () => {
             : "border-transparent bg-white/70 backdrop-blur-md",
         )}
       >
-        <div className="container-x flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
+        <div className="container-x flex h-[4rem] items-center justify-between gap-4 2xl:h-20">
           <Logo />
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -111,7 +108,7 @@ const Header = () => {
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  "relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-xs 2xl:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   isActive(link.href)
                     ? "text-deep"
                     : "text-foreground/75 hover:text-deep",

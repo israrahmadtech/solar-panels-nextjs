@@ -107,8 +107,8 @@ const Gallery = ({ images }: GalleryProps) => {
           />
         </Reveal>
 
-        <Reveal stagger className="mt-14">
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 2xl:columns-4">
+        <Reveal stagger className="mt-8 lg:-mt-12 2xl:mt-14">
+          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 2xl:columns-4 scale-100 lg:scale-90 2xl:scale-100">
             {images.map((image, index) => (
               <button
                 key={`${image.src}-${index}`}

@@ -150,7 +150,7 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
   return (
     <section
       ref={scope}
-      className="relative flex min-h-svh flex-col overflow-hidden bg-ink"
+      className="relative flex min-h-[90vh] flex-col overflow-hidden bg-ink"
     >
       {/* Background photo + layered ink→deep overlays */}
       <div className="absolute inset-0" aria-hidden="true">
@@ -171,18 +171,18 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
         <div className="bg-panel-grid absolute inset-0" />
       </div>
 
-      <div className="container-x relative flex flex-1 flex-col justify-center pt-[4.5rem] pb-24 sm:pt-13 lg:pt-15 lg:pb-28">
+      <div className="container-x relative flex flex-1 flex-col justify-center pt-[4.5rem] pb-24 sm:pt-13 lg:pt-10 lg:pb-18 2xl:pt-15 2xl:pb-28">
         <div className="grid items-end gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
           <div className="max-w-3xl xl:max-w-4xl 2xl:max-w-5xl">
             <p
               data-hero-badge
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold tracking-wide text-white/85 backdrop-blur"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] 2xl:text-xs font-bold tracking-wide text-white/85 backdrop-blur"
             >
               <MapPin className="size-3.5 text-accent" aria-hidden="true" />
               BARA BAZAR, KP — SERVING ACROSS PAKISTAN
             </p>
 
-            <h1 className="font-display mt-6 text-5xl leading-[1.02] font-extrabold text-white sm:text-6xl lg:text-6xl xl:text-7xl 2xl:text-[5.5rem]">
+            <h1 className="font-display mt-4 2xl:mt-6 text-5xl leading-[1.02] font-extrabold text-white sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-[5.5rem]">
               <span data-hero-line className="block">
                 Power your home
               </span>
@@ -196,7 +196,7 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
 
             <p
               data-hero-item
-              className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg"
+              className="mt-4 2xl:mt-6 max-w-2xl text-sm lg:text-base leading-relaxed text-white/75 2xl:text-lg"
             >
               NRCS Solar System designs and installs complete solar solutions
               for homes, shops, offices and industry — plus electrical and
@@ -205,7 +205,7 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
 
             <div
               data-hero-item
-              className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+              className="mt-6 2xl:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <Button asChild size="lg">
                 <Link href="/contact">
@@ -234,14 +234,14 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
             </div>
 
             <ul
-              className="mt-10 flex flex-wrap gap-2.5"
+              className="mt-8 2xl:mt-10 flex flex-wrap gap-2.5"
               aria-label="What NRCS Solar System covers"
             >
               {trustChips.map((chip) => (
                 <li
                   key={chip.label}
                   data-hero-chip
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-bold text-white/85 shadow-[0_12px_30px_-18px_rgb(0_0_0/0.7)] backdrop-blur-md sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-bold text-white/85 shadow-[0_12px_30px_-18px_rgb(0_0_0/0.7)] backdrop-blur-md 2xl:text-sm"
                 >
                   <chip.icon className="size-4 shrink-0 text-accent" aria-hidden="true" />
                   {chip.label}
@@ -258,7 +258,7 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
             <p className="text-xs font-bold tracking-[0.2em] text-accent uppercase">
               Start with your bill
             </p>
-            <h2 className="font-display mt-2 text-xl font-bold text-white">
+            <h2 className="font-display mt-2 text-lg 2xl:text-xl font-bold text-white">
               Get a system sized to your real load
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-white/80">

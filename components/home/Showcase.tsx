@@ -130,7 +130,7 @@ const Showcase = ({ items }: ShowcaseProps) => {
     <section ref={scope} className="overflow-hidden bg-background">
       <div
         className={cn(
-          "container-x pt-20 lg:pt-28 2xl:pt-32",
+          "container-x pt-15 lg:pt-20 2xl:pt-32",
           horizontal ? "pb-10" : "pb-20 lg:pb-28 2xl:pb-32",
         )}
       >

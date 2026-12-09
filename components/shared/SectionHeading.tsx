@@ -22,7 +22,7 @@ const SectionHeading = ({
   return (
     <div
       className={cn(
-        "max-w-3xl",
+        "max-w-3xl scale-100 lg:scale-85 2xl:scale-100",
         align === "center" ? "mx-auto text-center" : "text-left",
         className,
       )}

@@ -53,17 +53,17 @@ const ServiceCard = ({ service, href = "/services" }: ServiceCardProps) => {
       </div>
 
       <div className="p-6 lg:p-7">
-        <h3 className="font-display text-xl font-bold text-foreground lg:text-2xl">
+        <h3 className="font-display text-xl font-bold text-foreground 2xl:text-2xl">
           {service.title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-xs 2xl:text-sm leading-relaxed text-muted-foreground">
           {service.summary}
         </p>
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-2 2xl:mt-4 space-y-2">
           {service.points.map((point) => (
             <li
               key={point}
-              className="flex items-start gap-2 text-sm text-foreground/85"
+              className="flex items-start gap-2 text-xs 2xl:text-sm text-foreground/85"
             >
               <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
               {point}
@@ -72,7 +72,7 @@ const ServiceCard = ({ service, href = "/services" }: ServiceCardProps) => {
         </ul>
         <Link
           href={href}
-          className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-deep transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="mt-2 2xl:mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-deep transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           Learn more
           <span className="grid size-6 place-items-center rounded-full bg-solar/15 text-solar transition-all duration-300 group-hover:bg-solar group-hover:text-solar-foreground">
