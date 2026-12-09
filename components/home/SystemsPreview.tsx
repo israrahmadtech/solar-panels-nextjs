@@ -216,9 +216,9 @@ const SystemsPreview = () => {
           id="system-panel"
           role="tabpanel"
           aria-labelledby={`system-tab-${active.id}`}
-          className="mx-auto mt-6 2xl:mt-10 grid max-w-6xl items-center gap-10 rounded-[2rem] border border-white/12 bg-white/5 px-10 py-6 shadow-[0_35px_80px_-40px_rgb(0_0_0/0.7)] backdrop-blur-xl 2xl:p-10 lg:grid-cols-2 2xl:max-w-7xl"
+          className="mx-auto mt-6 2xl:mt-10 grid max-w-6xl grid-cols-1 items-center gap-8 lg:gap-10 rounded-[2rem] border border-white/12 bg-white/5 px-4 sm:px-10 py-6 shadow-[0_35px_80px_-40px_rgb(0_0_0/0.7)] backdrop-blur-xl 2xl:p-10 lg:grid-cols-2 2xl:max-w-7xl"
         >
-          <div data-system-copy>
+          <div data-system-copy className="min-w-0">
             <p className="text-xs font-bold tracking-[0.22em] text-accent uppercase">
               {active.tagline}
             </p>
@@ -252,9 +252,9 @@ const SystemsPreview = () => {
             </Button>
           </div>
 
-          <div className="space-y-5 scale-100 lg:scale-90 2xl:scale-100">
+          <div className="min-w-0 space-y-5 scale-100 lg:scale-90 2xl:scale-100">
             {/* Crossfading system photo */}
-            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
+            <div className="relative aspect-[10/7] sm:aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
               {systemTypes.map((system) => {
                 const photo = imageById[system.id];
                 const isActive = system.id === activeId;
@@ -285,42 +285,45 @@ const SystemsPreview = () => {
             </div>
 
             {/* Power-flow diagram */}
-            <div aria-hidden="true" className="rounded-3xl border border-white/10 bg-deep/60 p-5 sm:p-6">
-              <div className="flex items-stretch justify-between gap-1.5 sm:gap-2">
+            <div aria-hidden="true" className="rounded-3xl border border-white/10 bg-deep/60 p-4 sm:p-6">
+              <div className="flex flex-col items-stretch sm:flex-row sm:justify-between gap-0 sm:gap-2">
                 {flowNodes.map((node, index) => (
-                  <div key={node.key} className="flex flex-1 items-center gap-1.5 sm:gap-2">
+                  <div
+                    key={node.key}
+                    className="flex min-w-0 flex-col items-center sm:flex-1 sm:flex-row sm:gap-2"
+                  >
                     <div
                       data-flow-node
                       className={cn(
-                        "flex flex-1 flex-col items-center gap-2 rounded-2xl border px-2 py-4 text-center transition-all duration-500",
+                        "flex w-full min-w-0 flex-row items-center justify-between gap-3 rounded-2xl border px-4 py-3 transition-all duration-500",
+                        "sm:flex-1 sm:flex-col sm:justify-center sm:gap-2 sm:px-2 sm:py-4 sm:text-center",
                         node.on
                           ? "border-accent/50 bg-primary/20 text-white shadow-[0_14px_30px_-18px_var(--color-primary)]"
                           : "border-white/10 bg-white/3 text-white/35",
                       )}
                     >
-                      <node.icon
-                        className={cn("size-6", node.on && node.iconClass)}
-                      />
-                      <span className="text-[0.65rem] font-bold tracking-wide uppercase">
-                        {node.label}
-                      </span>
+                      <div className="flex min-w-0 items-center gap-3 sm:flex-col sm:gap-2">
+                        <node.icon className={cn("size-6 shrink-0", node.on && node.iconClass)} />
+                        <span className="text-[10px] font-bold tracking-wide uppercase sm:text-[0.65rem]">
+                          {node.label}
+                        </span>
+                      </div>
                       <span
                         className={cn(
-                          "rounded-full px-2 py-0.5 text-[0.6rem] font-bold tracking-wide uppercase",
-                          node.on
-                            ? "bg-accent/20 text-accent"
-                            : "bg-white/5 text-white/35",
+                          "shrink-0 rounded-full px-2 py-0.5 text-[0.6rem] font-bold tracking-wide uppercase",
+                          node.on ? "bg-accent/20 text-accent" : "bg-white/5 text-white/35",
                         )}
                       >
                         {node.on ? "Connected" : "Not used"}
                       </span>
                     </div>
+
                     {index < flowNodes.length - 1 && (
                       <span
                         className={cn(
-                          "h-1 w-3 shrink-0 rounded-full sm:w-5",
+                          "h-3 w-1 shrink-0 rounded-full sm:h-1 sm:w-5",
                           node.on
-                            ? "bg-gradient-to-r from-primary to-accent"
+                            ? "bg-gradient-to-b from-primary to-accent sm:bg-gradient-to-r"
                             : "bg-white/15",
                         )}
                       />
@@ -328,11 +331,12 @@ const SystemsPreview = () => {
                   </div>
                 ))}
               </div>
+
               <div
                 className="mx-auto mt-4 h-6 w-1 rounded-full bg-gradient-to-b from-accent/70 to-accent/10"
                 aria-hidden="true"
               />
-              <div className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white/85">
+              <div className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center text-xs sm:text-sm font-semibold text-white/85">
                 <Home className="size-4 shrink-0 text-accent" />
                 Your home, shop or factory stays powered
               </div>

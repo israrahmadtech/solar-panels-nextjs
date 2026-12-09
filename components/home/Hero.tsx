@@ -182,7 +182,7 @@ const Hero = ({ image, imageAlt }: HeroProps) => {
               BARA BAZAR, KP — SERVING ACROSS PAKISTAN
             </p>
 
-            <h1 className="font-display mt-4 2xl:mt-6 text-5xl leading-[1.02] font-extrabold text-white sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-[5.5rem]">
+            <h1 className="font-display mt-4 2xl:mt-6 text-3xl leading-[1.02] font-extrabold text-white sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-[5.5rem]">
               <span data-hero-line className="block">
                 Power your home
               </span>
